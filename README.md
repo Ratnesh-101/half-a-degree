@@ -1,5 +1,10 @@
 # Half a degree
+
+https://half-a-degree.vercel.app
+
 Warm a damaged nerve by half a degree and its signal dies. Cool it, and the signal returns. A live, in-browser simulation of heat sensitivity in multiple sclerosis (Uhthoff's phenomenon).
+
+![Half a degree at 37.5 °C: the healthy fibre is labelled "Signal gets through" with a yellow curve rising across all blue segments, while the fibre with two dashed purple segments is labelled "Signal lost" with its yellow curve dropping across the damaged segments and flattening out.](docs/gallery/1-signal-lost.png)
 
 Built for NeuroQuest 2026. Plain HTML, CSS and JavaScript. No build step, no login, no data collected.
 
@@ -26,6 +31,7 @@ Built for NeuroQuest 2026. Plain HTML, CSS and JavaScript. No build step, no log
 | `lab.html`, `lab.css`, `js/lab.js` | Nerve lab: damage any segments, find the limit, keep a notebook |
 | `reference/spacing.c`, `data/spacing.csv` | Two damaged segments side by side or apart, ten versions. 99 means it still conducts at 46 C |
 | `worksheet.html` | Printable classroom worksheet with answers |
+| `worksheet-hi.html` | Hindi printable classroom worksheet with answers |
 | `report.pdf` | Four-page research report, built from the data by `reference/build-report.py` |
 | `test/` | Parity and claim tests |
 
@@ -43,6 +49,6 @@ In the CSV, 99 means the fibre still conducts at 46 C and -1 means it already fa
 
 **Limits.** A peripheral motor nerve model standing in for central nervous system fibres. No inflammation or channel changes. It explains one mechanism and is not medical advice.
 
-**AI disclosure.** AI tools (Claude) helped with the idea, code, tests, text and Hindi translation.
+**AI disclosure.** AI tools (Claude) helped with the idea, code, analysis, tests, text and Hindi translation. `test/ink.js` was written by Adaption (model glm-5.2) and reviewed by a Gemini model through Antigravity (agy); this README edit was drafted with Antigravity.
 
 Font: Atkinson Hyperlegible Next (SIL Open Font License, `fonts/OFL.txt`).

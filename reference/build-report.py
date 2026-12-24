@@ -75,7 +75,7 @@ table {{ border-collapse: collapse; width: 100%; margin: 6pt 0 8pt; font-size: 1
 ol, ul {{ margin: 0 0 6pt; padding-left: 15pt; }} li {{ margin-bottom: 2.5pt; }} .refs {{ font-size: 10pt; line-height: 1.32; }} a {{ color: {BLUE}; }}
 </style></head><body>
 <h1>Half a degree: why warming silences a damaged nerve fibre</h1>
-<p class="by">Ratnesh, NeuroQuest 2026. Computer simulation only: no people or animals were tested.</p>
+<p class="by">Ratnesh Singh, NeuroQuest 2026. Computer simulation only: no people or animals were tested.</p>
 <div class="abs"><p><b>Summary.</b> Many people with multiple sclerosis (MS) find that heat makes their symptoms worse for a while. Laboratory work from 1973 showed that warming a damaged nerve fibre by 0.5 °C can stop its signal. I used a published nerve model to ask which part of the fibre fails.</p>
 <p>In 30 versions of the model, a borderline fibre passed a signal at 37 °C and lost it from 38 to 44 °C. Slowing one part back to its 37 °C speed, the gate that shuts sodium channels, restored the signal every time. Slowing the other gates never did. Bursts of signals failed at lower temperatures than single ones, and a healthy segment between two damaged ones raised the failure temperature by {min(gain):.1f} to {max(gain):.1f} °C. These are results about a model fibre, not about patients.</p></div>
 <h2>1. Background</h2>

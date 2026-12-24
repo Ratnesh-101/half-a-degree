@@ -1,0 +1,48 @@
+# Half a degree
+Warm a damaged nerve by half a degree and its signal dies. Cool it, and the signal returns. A live, in-browser simulation of heat sensitivity in multiple sclerosis (Uhthoff's phenomenon).
+
+Built for NeuroQuest 2026. Plain HTML, CSS and JavaScript. No build step, no login, no data collected.
+
+    npm start        # serve locally
+    npm test         # 214 cases against the C reference, then the numbers stated on the pages
+
+| Path | What it is |
+|---|---|
+| `js/engine.js` | Double-cable axon model (McIntyre, Richardson & Grill 2002), runs in a Web Worker |
+| `js/app.js`, `style.css`, `index.html` | The page |
+| `reference/mrg.c` | C version used to check the JavaScript and to compute the chart data |
+| `reference/gate-variants.c` | Gate experiment across all 30 versions, and the resting-voltage test |
+| `data/curves.csv` | Failure temperature against insulation left: 1,110 fibres |
+| `data/burst.csv` | Ten signals at five rates and 41 temperatures, page fibre |
+| `data/burst-variants.csv` | The same test in 30 versions. In assumption set 4 (extra sodium) one stimulus can set off several signals, so it is not counted |
+| `data/burst-reset.csv` | Page fibre with the shutting (h) or slow potassium (k) gate reset before each signal. `arrived` above 10 means the fibre added signals; `mask` has one bit per signal sent |
+| `data/burst-recovery.csv` | Shutting gate reset in 24 versions |
+| `data/burst-reset-healthy.csv` | The same resets in the healthy fibre. With the potassium gate reset it fires by itself at 100 a second or more, so the page does not count arrivals there |
+| `data/gate-variants.csv` | Gate experiment in 30 versions, and the resting-voltage test |
+| `data/gate-q10.csv` | Gate experiment in the 10 um, two-segment fibre over a 3 x 3 grid of sodium temperature factors (one of the nine is the main model), 37 to 44 C |
+| `data/burst-healthy.csv` | The healthy fibre passes all ten at every rate, 36 to 40 C in half-degree steps |
+| `js/hi.js` | Hindi text |
+| `js/picture.js` | 784 fibres for the picture section. Insulation is lognormal (spread 0.1) around 3%, 2.3% or 2%, our own choice; failure temperatures come from `data/curves.js` |
+| `lab.html`, `lab.css`, `js/lab.js` | Nerve lab: damage any segments, find the limit, keep a notebook |
+| `reference/spacing.c`, `data/spacing.csv` | Two damaged segments side by side or apart, ten versions. 99 means it still conducts at 46 C |
+| `worksheet.html` | Printable classroom worksheet with answers |
+| `report.pdf` | Four-page research report, built from the data by `reference/build-report.py` |
+| `test/` | Parity and claim tests |
+
+Browser tests (need Playwright and Chrome): `python3 test/ui.py http://localhost:3000/` and `python3 test/lab.py http://localhost:3000/`
+
+Rebuild the burst data: `./mrg burst` and `./mrg burstcheck`, and `reference/burst-recovery.c` with `page h 100` (gate, rate), `healthy` or no argument (about 40 minutes in all), then `python3 reference/build-burst.py`. For the damaged fibre the time step is 0.0005 ms (0.001 ms at 10 a second; 0.002 ms for the healthy fibre) because counts near the edge change with coarser steps.
+
+Rebuild the chart data:
+
+    gcc -O3 -march=native reference/mrg.c -o mrg -lm
+    (echo diameter_um,damaged_segments,variant,insulation_pct,failure_temp_c; ./mrg curve 0; ./mrg curve 1) > data/curves.csv
+    python3 reference/build-curves.py
+
+In the CSV, 99 means the fibre still conducts at 46 C and -1 means it already fails at 25 C.
+
+**Limits.** A peripheral motor nerve model standing in for central nervous system fibres. No inflammation or channel changes. It explains one mechanism and is not medical advice.
+
+**AI disclosure.** AI tools (Claude) helped with the idea, code, tests, text and Hindi translation.
+
+Font: Atkinson Hyperlegible Next (SIL Open Font License, `fonts/OFL.txt`).

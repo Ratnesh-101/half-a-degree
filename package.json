@@ -1,0 +1,1 @@
+{"name":"half-a-degree","version":"1.0.0","private":true,"scripts":{"test":"node test/parity.js && node test/claims.js","start":"npx --yes serve ."}}

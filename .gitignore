@@ -1,0 +1,8 @@
+.swarm/
+tasks.json
+__pycache__/
+CLAUDE.md
+docs/EMAIL.md
+.env*
+.vercel/
+node_modules/

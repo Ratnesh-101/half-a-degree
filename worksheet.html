@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half a degree: classroom worksheet</title>
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311243d'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffbf1f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="worksheet.css">
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html?lang=en">Back to the simulation</a>. Use your browser's Print option for paper copies.</p>
+<header>
+  <h1>Half a degree</h1>
+  <p>Why does heat affect a damaged nerve? About 30 minutes, ages 15 and up. You need one phone or laptop per pair.</p>
+  <p class="who">Names <span></span> Date <span></span></p>
+</header>
+
+<h2>1. Predict</h2>
+<p><b>Answer this before you open the site.</b> A nerve fibre has lost most of its insulation on two segments. You warm it from 37.0 to 37.5 °C. What happens to the signal? Say why you think so.</p>
+<div class="line"></div><div class="line"></div>
+
+<h2>2. Test</h2>
+<p>Use the first slider. Find the lowest temperature at which the damaged fibre's signal is lost.</p>
+<p class="fill">Healthy fibre at 40 °C: <span></span> Damaged fibre fails at: <span></span></p>
+<p>Now cool it again. Is the change permanent? <span class="gap"></span></p>
+
+<h2>3. Find the cause</h2>
+<p>Go to "Find the part that fails". Write your guess first, then test each gate.</p>
+<table>
+  <thead><tr><th>Gate held at its 37 °C speed</th><th>My guess</th><th>Result</th><th>Change in charge</th></tr></thead>
+  <tbody><tr><td>Nothing</td><td></td><td></td><td></td></tr><tr><td>Opens sodium channels</td><td></td><td></td><td></td></tr><tr><td>Shuts sodium channels</td><td></td><td></td><td></td></tr><tr><td>Slow potassium</td><td></td><td></td><td></td></tr></tbody>
+</table>
+<p>Why is holding one gate at a time a better test than holding all of them?</p>
+<div class="line"></div><div class="line"></div>
+
+<h2>4. Bursts</h2>
+<p>Go to "Real nerves send bursts". Choose 100 signals per second and record how many of ten arrive in the damaged fibre.</p>
+<table class="nums">
+  <thead><tr><th>Temperature</th><th>37.0</th><th>37.5</th><th>38.0</th><th>38.5</th><th>39.0</th></tr></thead>
+  <tbody><tr><td>Signals that arrive</td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+</table>
+
+<h2>5. Think like a scientist</h2>
+<p>Open "See the evidence in full" and read "What this does not show". Give one reason this model cannot tell you how strongly a person with MS will feel the heat.</p>
+<div class="line"></div><div class="line"></div>
+
+<section class="answers">
+  <h1>Answers for teachers</h1>
+  <h2>1. Predict</h2>
+  <p>Any reasoned answer. Students may expect warming to help, because it speeds up healthy nerves.</p>
+  <h2>2. Test</h2>
+  <p>The healthy signal gets through at 40 °C. The damaged fibre fails at <b id="aFail"></b>. The change is not permanent: cooling brings the signal back.</p>
+  <h2>3. Find the cause</h2>
+  <p>Only holding the gate that shuts sodium channels rescues the signal. Charge compared with 37 °C: nothing held <b id="q0"></b>, opening gate held <b id="qm"></b>, shutting gate held <b id="qh"></b>, potassium gate held <b id="qk"></b>. Changing one thing at a time shows which one causes the effect.</p>
+  <h2>4. Bursts</h2>
+  <p>At 100 signals per second: <b id="aBurst"></b>. The healthy fibre passes all ten.</p>
+  <h2>5. Think like a scientist</h2>
+  <p>Good answers include: it models a nerve in the body, not the brain or spinal cord; it is one fibre, not thousands; it leaves out inflammation and channel changes; only a narrow range of damage flips near body temperature.</p>
+  <h2>Before you teach it</h2>
+  <p>Someone in the class may have MS or have a relative with it. Heat effects are usually temporary. This is a teaching model, not medical advice.</p>
+</section>
+</main>
+<script src="js/engine.js"></script>
+<script src="data/burst.js"></script>
+<script src="js/worksheet.js"></script>
+</body>
+</html>

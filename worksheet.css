@@ -1,0 +1,23 @@
+@font-face { font-family: "Atkinson Next"; src: url(fonts/atkinson.woff2) format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Devanagari"; src: url(fonts/devanagari.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #11243d; font: 1.05rem/1.45 "Atkinson Next", "Devanagari", Verdana, sans-serif; }
+main { max-width: 50rem; margin: auto; padding: 1.5rem 1.2rem 4rem; }
+h1 { font-size: 2.6rem; line-height: 1; letter-spacing: -.03em; margin: 1rem 0 .5rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 .2rem; }
+p { margin: .3rem 0; }
+a { color: #16508f; }
+.who span, .fill span, .gap { display: inline-block; border-bottom: 1.5px solid #11243d; min-width: 8rem; margin-right: 1rem; height: 1.3em; }
+.line { height: 2.1rem; border-bottom: 1px solid #11243d; }
+table { border-collapse: collapse; width: 100%; margin: .6rem 0; }
+th, td { border: 1px solid #11243d; padding: .45rem .5rem; text-align: left; height: 2.3rem; }
+th { font-weight: 700; }
+.answers { margin-top: 3rem; border-top: 3px solid #11243d; }
+@media (max-width: 520px) { table { font-size: .85rem; } th, td { padding: .35rem .25rem; } }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { font-size: 10.5pt; line-height: 1.32; } h1 { font-size: 24pt; } h2 { font-size: 13pt; margin-top: .75rem; }.line { height: 1.7rem; } th, td { padding: .2rem .4rem; height: 1.65rem; } table { margin: .35rem 0; } main { padding: 0; max-width: none; } .back { display: none; }
+  h1 { margin-top: 0; } .answers { break-before: page; border: 0; margin: 0; } h2, table { break-inside: avoid; break-after: avoid; }
+}
+html:lang(hi) h1 { line-height: 1.25; letter-spacing: 0; }

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nerve lab: Half a degree</title>
+<meta name="description" content="Damage any segments of a nerve fibre, find how much heat it can take, and keep a notebook of your results.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311243d'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffbf1f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main>
+<section class="lab-top">
+  <nav class="lab-nav" aria-label="Page options"><a href="index.html" id="home">Half a degree</a><button type="button" id="lang" lang="hi">हिन्दी</button></nav>
+  <h1>Nerve lab</h1>
+  <p class="lead">Damage any segments you like, then find out how much heat your fibre can take.</p>
+  <noscript><p>This page needs JavaScript to run the simulation.</p></noscript>
+
+  <div class="strip" id="strip" role="group" aria-label="Segments of the fibre. Press one to damage or repair it."></div>
+  <p class="hint">Press a segment to damage it. Press again to repair it. The dots are the gaps between segments. A yellow dot fired. A half-filled dot had only a weak signal.</p>
+
+  <div class="controls">
+    <div class="ins">
+      <label for="left">Insulation left on damaged segments</label><output id="leftOut" for="left" aria-live="off"></output>
+      <input type="range" id="left" min="1" max="6" step="0.1" value="2">
+    </div>
+    <div class="ins">
+      <label for="heat">Temperature</label><output id="heatOut" for="heat" aria-live="off"></output>
+      <input type="range" id="heat" min="36" max="46" step="0.1" value="37">
+    </div>
+  </div>
+  <p class="answer" id="result" aria-live="polite"></p>
+  <div class="row-buttons">
+    <button type="button" class="plain solid" id="find">Find its limit</button>
+    <button type="button" class="plain" id="clear">Repair all</button>
+  </div>
+</section>
+
+<section class="ask">
+  <h2>Questions to try</h2>
+  <article>
+    <h3 data-q="q1">Is damage worse side by side or spread out?</h3>
+    <p data-q="p1">Both fibres have two segments with 2% of their insulation. Find the limit of each.</p>
+    <div class="row-buttons"><button type="button" class="plain" data-set="00011000/2" data-q="b1a">Side by side</button><button type="button" class="plain" data-set="00010100/2" data-q="b1b">One healthy segment between</button></div>
+    <details><summary data-q="s">Show the answer</summary><p data-q="a1">Side by side is much worse. That fibre fails at about 37.9 °C, and the other lasts to about 43.5 °C. Side by side, the gap between them is fed through one leaky segment and has to feed another, so it barely responds. Spaced out, each gap touches only one leaky segment. The signal is still weak there, but strong enough to recover. In ten versions of the model, one healthy segment between bought 4.5 to 6.7 °C. This is a result about one model fibre, not about where damage matters most in a person.</p></details>
+  </article>
+  <article>
+    <h3 data-q="q2">One bad segment, or two better ones?</h3>
+    <p data-q="p2">One segment has 1.2% of its insulation. Or two neighbours have 2% each. Guess which fibre takes more heat.</p>
+    <div class="row-buttons"><button type="button" class="plain" data-set="00010000/1.2" data-q="b2a">One at 1.2%</button><button type="button" class="plain" data-set="00011000/2" data-q="b2b">Two at 2%</button></div>
+    <details><summary data-q="s">Show the answer</summary><p data-q="a2">The single segment, though it has less insulation. It lasts to about 42.1 °C, and the pair fails at about 37.9 °C. The length of a damaged stretch matters as well as how thin the insulation is.</p></details>
+  </article>
+  <article>
+    <h3 data-q="q3">How much insulation is enough?</h3>
+    <p data-q="p3">Damage three neighbours. Find the least insulation that lets the signal through at 40&nbsp;°C.</p>
+    <div class="row-buttons"><button type="button" class="plain" data-set="00111000/2/40" data-q="b3a">Three in a row at 40 °C</button></div>
+    <details><summary data-q="s">Show the answer</summary><p data-q="a3">About <b id="need"></b>. Even three damaged neighbours need only a small part of normal insulation to pass a single signal in this model.</p></details>
+  </article>
+</section>
+
+<section class="book">
+  <h2>Your notebook</h2>
+  <p id="empty">Nothing here yet. Press "Find its limit" to save a result.</p>
+  <div id="full" hidden>
+    <table><thead><tr><th scope="col" data-q="t1">Fibre</th><th scope="col" data-q="t2">Insulation left</th><th scope="col" data-q="t3">Signal fails at</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="row-buttons"><button type="button" class="plain" id="copy">Copy results</button><button type="button" class="plain" id="save">Download as CSV</button><button type="button" class="plain" id="wipe">Clear notebook</button></div>
+    <p class="sr" id="said" aria-live="polite"></p>
+  </div>
+  <p data-q="note">The notebook stays in this tab until you close it. The lab goes hotter than a body can safely get, to show where the model fails. The lab uses the same nerve model as the main page, with the same limits: a motor nerve fibre in the body, single signals, and no inflammation. It is not medical advice.</p>
+</section>
+</main>
+<script src="js/engine.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>

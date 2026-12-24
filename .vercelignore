@@ -1,0 +1,11 @@
+CLAUDE.md
+docs
+reference
+test
+package.json
+swarm-setup.md
+workflow.md
+swarm.py
+tasks.json
+.swarm/
+.claude/

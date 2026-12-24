@@ -31,7 +31,8 @@
       <input type="range" id="heat" min="36" max="46" step="0.1" value="37">
     </div>
   </div>
-  <p class="answer" id="result" aria-live="polite"></p>
+  <p class="answer" id="result"></p>
+  <p class="sr" id="resultLive" aria-live="polite"></p>
   <div class="row-buttons">
     <button type="button" class="plain solid" id="find">Find its limit</button>
     <button type="button" class="plain" id="clear">Repair all</button>
@@ -56,7 +57,7 @@
     <h3 data-q="q3">How much insulation is enough?</h3>
     <p data-q="p3">Damage three neighbours. Find the least insulation that lets the signal through at 40&nbsp;°C.</p>
     <div class="row-buttons"><button type="button" class="plain" data-set="00111000/2/40" data-q="b3a">Three in a row at 40 °C</button></div>
-    <details><summary data-q="s">Show the answer</summary><p data-q="a3">About <b id="need"></b>. Even three damaged neighbours need only a small part of normal insulation to pass a single signal in this model.</p></details>
+    <details><summary data-q="s">Show the answer</summary><p data-q="a3">About <b id="need">…</b>. Even three damaged neighbours need only a small part of normal insulation to pass a single signal in this model.</p></details>
   </article>
 </section>
 
@@ -64,7 +65,7 @@
   <h2>Your notebook</h2>
   <p id="empty">Nothing here yet. Press "Find its limit" to save a result.</p>
   <div id="full" hidden>
-    <table><thead><tr><th scope="col" data-q="t1">Fibre</th><th scope="col" data-q="t2">Insulation left</th><th scope="col" data-q="t3">Signal fails at</th></tr></thead><tbody id="rows"></tbody></table>
+    <table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" data-q="t1">Fibre</th><th role="columnheader" scope="col" data-q="t2">Insulation left</th><th role="columnheader" scope="col" data-q="t3">Signal fails at</th></tr></thead><tbody role="rowgroup" id="rows"></tbody></table>
     <div class="row-buttons"><button type="button" class="plain" id="copy">Copy results</button><button type="button" class="plain" id="save">Download as CSV</button><button type="button" class="plain" id="wipe">Clear notebook</button></div>
     <p class="sr" id="said" aria-live="polite"></p>
   </div>

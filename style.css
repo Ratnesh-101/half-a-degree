@@ -155,7 +155,7 @@ li { margin-top: .5rem; }
   .dial output { font-size: clamp(min(2.6rem, 12vw), 6vw, 4.4rem); min-width: 0; }
   .plain { min-width: 0; }
   .reach { grid-column: 1 / -1; grid-row: 3; gap: .7rem; }
-  .plain { grid-column: 2; grid-row: 2; }
+  .plain { grid-column: 1 / -1; grid-row: 4; justify-self: start; }
   thead tr, thead th { width: 1px; padding: 0; }
   .plot text { font-size: 24px; }
   #sparePlot text { font-size: 34px; }

@@ -78,8 +78,9 @@
   </div>
   <div class="why">
     <figure class="plot">
-      <figcaption>Sodium current at the last healthy gap before the damage</figcaption>
-      <svg id="inaPlot" viewBox="0 0 560 260" role="img" aria-labelledby="inaText"></svg>
+      <figcaption id="inaCap">Sodium current at the last healthy gap before the damage</figcaption>
+      <p class="sr" id="holdLive" aria-live="polite"></p>
+      <svg id="inaPlot" viewBox="0 0 560 260" role="img" aria-labelledby="inaCap inaText"></svg>
     </figure>
     <div>
       <p id="inaText"></p>
@@ -174,14 +175,14 @@
   </dl>
   <details id="evidence">
   <summary>See the evidence in full</summary>
-  <table>
-    <thead><tr><th scope="col">Published finding</th><th scope="col">What this model does</th></tr></thead>
-    <tbody>
-      <tr><td>Warming by 0.5 °C can reversibly block a damaged fibre <a href="#r1">[1]</a></td><td>Some fibres pass at 37.0 °C and fail at 37.5 °C, but only within a narrow range of damage. A narrow range like this is expected in any model where the failure point shifts smoothly, so it is not proof on its own.</td></tr>
-      <tr><td>One damaged segment still conducts until its myelin is below 2.7% of normal <a href="#r2">[2]</a></td><td>Same pattern, but about <span data-c="crit1"></span> at 37 °C in the 10 µm fibre. That is a third of their figure.</td></tr>
-      <tr><td>Two damaged segments do more harm than the two added together, side by side or with a healthy one between <a href="#r2">[2]</a></td><td>Yes for delay. With 3% of the insulation left, two side by side delay the signal 2.3 times as much as one does, and 2.2 times with a healthy segment between. For heat, spacing matters more: the spaced pair lasted 4.5 to 6.7 °C longer in ten versions.</td></tr>
-      <tr><td>Healthy nerves carry signals about 5% faster per degree between 29 and 38 °C <a href="#r6">[6]</a></td><td>Right direction, but smaller: about 4% per degree.</td></tr>
-      <tr><td>The failure temperature changes steeply with damage <a href="#r3">[3]</a></td><td>Yes. See the chart below.</td></tr>
+  <table role="table">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Published finding</th><th role="columnheader" scope="col">What this model does</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><td role="cell">Warming by 0.5 °C can reversibly block a damaged fibre <a href="#r1">[1]</a></td><td role="cell">Some fibres pass at 37.0 °C and fail at 37.5 °C, but only within a narrow range of damage. A narrow range like this is expected in any model where the failure point shifts smoothly, so it is not proof on its own.</td></tr>
+      <tr role="row"><td role="cell">One damaged segment still conducts until its myelin is below 2.7% of normal <a href="#r2">[2]</a></td><td role="cell">Same pattern, but about <span data-c="crit1"></span> at 37 °C in the 10 µm fibre. That is a third of their figure.</td></tr>
+      <tr role="row"><td role="cell">Two damaged segments do more harm than the two added together, side by side or with a healthy one between <a href="#r2">[2]</a></td><td role="cell">Yes for delay. With 3% of the insulation left, two side by side delay the signal 2.3 times as much as one does, and 2.2 times with a healthy segment between. For heat, spacing matters more: the spaced pair lasted 4.5 to 6.7 °C longer in ten versions.</td></tr>
+      <tr role="row"><td role="cell">Healthy nerves carry signals about 5% faster per degree between 29 and 38 °C <a href="#r6">[6]</a></td><td role="cell">Right direction, but smaller: about 4% per degree.</td></tr>
+      <tr role="row"><td role="cell">The failure temperature changes steeply with damage <a href="#r3">[3]</a></td><td role="cell">Yes. See the chart below.</td></tr>
     </tbody>
   </table>
   <div class="cols full">
@@ -194,7 +195,7 @@
     <li>The model was built for motor nerves in the body. MS damages the brain, spinal cord and optic nerves, whose fibres differ.</li>
     <li>Only a narrow range of damage flips between 36 and 40 °C, so this alone does not explain how many people feel the heat, or how strongly.</li>
     <li>It leaves out inflammation, the changes in channels that follow damage, and the fast potassium channels that damage can expose.</li>
-    <li>Other causes have been proposed. One is that warming shifts the resting voltage of the fibre <a href="#r4">[4]</a>. When we added a shift of 1 to 3 mV per degree, fibres with one damaged segment failed 0.5 to 0.9 °C sooner, so it would add to this effect.</li>
+    <li>Other causes have been proposed. One is that warming shifts the resting voltage of the fibre <a href="#r4">[4]</a>. When we added a downward shift of 1 to 3 mV per degree, two test fibres with one damaged segment failed 0.5 to 0.9 °C sooner, so it would add to this effect.</li>
   </ul>
   </div>
   </div>
@@ -230,8 +231,8 @@
   <p>This page explains a mechanism and cannot tell you what is causing your symptoms. The MS Trust has <a href="https://mstrust.org.uk/node/870">a guide to heat sensitivity</a>. Contact your doctor or MS team if symptoms are new or much worse, last longer than usual, do not ease after cooling, or come with a fever or signs of infection.</p>
   </div>
   <div><h3>Method and sources</h3>
-  <p>The signals are calculated in your browser with the double-cable nerve model of McIntyre, Richardson and Grill <a href="#r5">[5]</a>, rewritten in JavaScript and checked against a C version of the same model in 214 cases. That checks the code, not the biology. The code, tests and data are <span id="repo"><a href="https://github.com/Ratnesh-101/half-a-degree">in the project repository</a></span>, and the <a href="report.pdf" download>research report</a> gives the full method and results. AI tools (Claude) helped with the idea, code, tests, analysis, text and Hindi translation. Adaption (model glm-5.2) wrote one test file, a Gemini model through Antigravity reviewed it, and Antigravity drafted a README edit. Burst results were calculated in advance.</p>
-  <ol class="refs">
+  <p>The signals are calculated in your browser with the double-cable nerve model of McIntyre, Richardson and Grill <a href="#r5">[5]</a>, rewritten in JavaScript and checked against a C version of the same model in 214 cases. That checks the code, not the biology. The code, tests and data are <span id="repo"><a href="https://github.com/Ratnesh-101/half-a-degree">in the project repository</a></span>, and the <a href="report.pdf" download>research report</a> gives the full method and results. AI tools (Claude) helped with the idea, code, tests, analysis, text and Hindi translation. Adaption (model glm-5.2) wrote one test file, a Gemini model through Antigravity reviewed it, and Antigravity drafted a README edit and checked the video script and screenshots. ASI:One reviewed numbers and accessibility. Burst results were calculated in advance.</p>
+  <ol class="refs" lang="en">
     <li id="r1">Rasminsky M. <a href="https://scilit.com/publications/0e23bd8f939b9551b478e10ad5e88a8e">The effects of temperature on conduction in demyelinated single nerve fibers</a>. <i>Archives of Neurology</i>, 1973; 28: 287–292.</li>
     <li id="r2">Koles ZJ, Rasminsky M. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1331199">A computer simulation of conduction in demyelinated nerve fibres</a>. <i>Journal of Physiology</i>, 1972; 227: 351–364.</li>
     <li id="r3">Schauf CL, Davis FA. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC494594">Impulse conduction in multiple sclerosis: a theoretical basis for modification by temperature and pharmacological agents</a>. <i>Journal of Neurology, Neurosurgery, and Psychiatry</i>, 1974; 37: 152–161.</li>

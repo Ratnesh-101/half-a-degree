@@ -5,7 +5,7 @@
 .lab-top h1 { font-size: clamp(min(3rem, 13vw), 8vw, 6.5rem); }
 .lead { font-size: 1.25rem; line-height: 1.4; }
 .strip { display: flex; align-items: center; margin-top: 2rem; }
-.strip i { flex: 0 0 clamp(10px, 1.6vw, 20px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
+.strip i { flex: 0 0 clamp(10px, 1.6vw, 20px); height: clamp(10px, 1.6vw, 20px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
 .strip i.weak { background: linear-gradient(90deg, var(--signal) 50%, #fff 50%); }
 .strip i.on { background: var(--signal); }
 .strip button { flex: 1 1 0; min-width: 0; height: 72px; padding: 0; margin: 0 2px; border: 0; cursor: pointer; border-radius: 8px;
@@ -25,7 +25,7 @@
 .ask h3 { margin-top: 0; line-height: 1.2; }
 .mini { display: inline-flex; gap: 3px; vertical-align: middle; }
 .mini b { width: 18px; height: 14px; background: #1c5ba6; }
-.mini b.hurt { background: none; border-block: 2px dashed #7d3c8c; }
+.mini b.hurt { background: none; border-top: 2px dashed #7d3c8c; border-bottom: 2px dashed #7d3c8c; }
 .book td, .book th { width: auto; }
 @media (max-width: 51.25em) {
   .ask, .lab-top .controls { grid-template-columns: minmax(0, 1fr); }

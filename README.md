@@ -20,7 +20,7 @@ Built for NeuroQuest 2026. Plain HTML, CSS and JavaScript. No build step, no log
 | `data/curves.csv` | Failure temperature against insulation left: 1,110 fibres |
 | `data/burst.csv` | Ten signals at five rates and 41 temperatures, page fibre |
 | `data/burst-variants.csv` | The same test in 30 versions. In assumption set 4 (extra sodium) one stimulus can set off several signals, so it is not counted |
-| `data/burst-reset.csv` | Page fibre with the shutting (h) or slow potassium (k) gate reset before each signal. `arrived` above 10 means the fibre added signals; `mask` has one bit per signal sent |
+| `data/burst-reset.csv` | Page fibre with the shutting (h) or slow potassium (k) gate reset before each signal. `arrived` above 10 means the fibre added signals; `mask` has one bit for each of the ten signals the test sends |
 | `data/burst-recovery.csv` | Shutting gate reset in 24 versions |
 | `data/burst-reset-healthy.csv` | The same resets in the healthy fibre. With the potassium gate reset it fires by itself at 100 a second or more, so the page does not count arrivals there |
 | `data/gate-variants.csv` | Gate experiment in 30 versions, and the resting-voltage test |
@@ -49,6 +49,6 @@ In the CSV, 99 means the fibre still conducts at 46 C and -1 means it already fa
 
 **Limits.** A peripheral motor nerve model standing in for central nervous system fibres. No inflammation or channel changes. It explains one mechanism and is not medical advice.
 
-**AI disclosure.** AI tools (Claude) helped with the idea, code, analysis, tests, text and Hindi translation. `test/ink.js` was written by Adaption (model glm-5.2) and reviewed by a Gemini model through Antigravity (agy); this README edit was drafted with Antigravity.
+**AI disclosure.** AI tools (Claude) helped with the idea, code, analysis, tests, text and Hindi translation. `test/ink.js` was written by Adaption (model glm-5.2) and reviewed by a Gemini model through Antigravity (agy); this README edit was drafted with Antigravity, which also checked the video script and screenshots. ASI:One reviewed numbers, accessibility and the Devpost draft.
 
 Font: Atkinson Hyperlegible Next (SIL Open Font License, `fonts/OFL.txt`).

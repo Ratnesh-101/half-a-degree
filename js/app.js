@@ -167,7 +167,7 @@
   const play = $('#play');
   function setPlay(on) { playing = on; play.textContent = on ? L.pause : L.play; if (on) wake(); else { cancelAnimationFrame(raf); raf = 0; } }
   play.onclick = () => setPlay(!playing); setPlay(playing);
-  still.addEventListener('change', () => { if (still.matches) setPlay(false); });
+  still.addEventListener?.('change', () => { if (still.matches) setPlay(false); });
 
   function state(el, r) {
     el.className = 'state ' + (r.ok ? 'ok' : 'lost');
@@ -179,12 +179,13 @@
   const field = (T) => T < 37 ? COOL : T < 38 ? mix(COOL, ROSE, Math.min(1, (T - 37) / .5)) : mix(ROSE, HOT, Math.min(1, (T - 38) / 2));
   let sayTimer = 0;
   function setTemp() {
+    const silent = !touched;
     const T = +temp.value; $('#tempOut').textContent = T.toFixed(1) + ' °C';
     temp.setAttribute('aria-valuetext', T.toFixed(1) + L.deg);
     stage.style.setProperty('--field', rgb(field(T)));
     simulate('B', { T, ...PRESET }, (r) => {
       B.set(r, PRESET.n); state($('#okB'), r);
-      clearTimeout(sayTimer); sayTimer = touched && setTimeout(() => { write('#live', L.live(r.T.toFixed(1), r.ok)); }, 500);
+      clearTimeout(sayTimer); sayTimer = !silent && touched && setTimeout(() => { write('#live', L.live(r.T.toFixed(1), r.ok)); }, 500);
     });
     simulate('A', { T }, (r) => { A.set(r, 0); state($('#okA'), r); });
   }
@@ -210,13 +211,13 @@
     svg($('#inaPlot'), `<line x1="46" x2="546" y1="214" y2="214" stroke="#11243d"/>
       ${[0, .1, .2, .3, .4].map((t) => `<text x="${x(t)}" y="${tall ? 244 : 236}" text-anchor="middle">${t}</text>`).join('')}<text x="546" y="${tall ? 284 : 256}" text-anchor="end">${L.axisMs}</text>
       <text x="40" y="${y(0)}" text-anchor="end">0</text><text x="40" y="${y(5) + 5}" text-anchor="end">5</text><text x="2" y="18">nA</text>
-      <path d="${line(b.out)}L${x(b.out.at(-1)[0])} 214L${x(b.out[0][0])} 214Z" fill="#ffbf1f" opacity=".65"/>
+      <path d="${line(b.out)}L${x(b.out[b.out.length - 1][0])} 214L${x(b.out[0][0])} 214Z" fill="#ffbf1f" opacity=".65"/>
       <path d="${line(a.out)}" fill="none" stroke="#1c5ba6" stroke-width="2.5" stroke-dasharray="7 5"/>
       <path d="${line(b.out)}" fill="none" stroke="#11243d" stroke-width="2.5"/>
       <line x1="330" x2="366" y1="26" y2="26" stroke="#1c5ba6" stroke-width="2.5" stroke-dasharray="7 5"/><text x="374" y="31">${L.at37}</text>
       <line x1="330" x2="366" y1="50" y2="50" stroke="#11243d" stroke-width="2.5"/><text x="374" y="55">${L.at38}</text>`);
     const ch = Math.round((b.q / a.q - 1) * 100);
-    $('#inaText').textContent = L.charge(L.held[hold], ch, r.ok);
+    settle('#inaText', '#holdLive', L.charge(L.held[hold], ch, r.ok));
   }
   function setHold() {
     const input = $('#holds input:checked'), hold = input.value;
@@ -256,7 +257,7 @@
       <circle cx="${X(k)}" cy="${Y(s)}" r="${m ? 15 : 11}" fill="#ffbf1f" stroke="#11243d" stroke-width="4"/>`);
     $('#spareCap').textContent = L.cap();
   }
-  $('#segs').onchange = setSpare; ins.oninput = setSpare; addEventListener('resize', () => hush(setSpare)); setSpare();
+  $('#segs').onchange = setSpare; ins.oninput = setSpare; addEventListener('resize', () => hush(() => { setSpare(); if (base) setHold(); })); setSpare();
 
   // 4. bursts
   const G = window.BURST, bt = $('#btemp'), bits = [...Array(10).keys()];
@@ -296,7 +297,7 @@
     const T = +pt.value, f = sets[$('#levels input:checked').value];
     $('#ptempOut').textContent = T.toFixed(1) + ' °C'; pt.setAttribute('aria-valuetext', T.toFixed(1) + L.deg);
     paint($('#picB'), (i) => f[i] <= T);
-    settle('#picText', '#picLive', L.picture(T.toFixed(1), Math.round(PIC.share(f, T) * 100)));
+    settle('#picText', '#picLive', L.picture(T.toFixed(1), PIC.share(f, T) < 1 ? Math.min(99, Math.round(PIC.share(f, T) * 100)) : 100));
   }
   $('#levels').onchange = setPicture; pt.oninput = setPicture; setPicture();
 
@@ -314,7 +315,7 @@
     const heads = [...document.querySelectorAll('.sure th')].map((e) => e.textContent);
     document.querySelectorAll('.sure td').forEach((e, i) => { e.dataset.l = heads[i % 2]; });
     document.querySelectorAll('#holds em').forEach((e) => { if (e.textContent) e.textContent = e.dataset.ok ? L.okShort : L.lostShort; });
-    [sayTimer, ...Object.values(later)].forEach(clearTimeout); ['#live', '#spareLive', '#burstLive', '#picLive'].forEach((id) => write(id, ''));
+    [sayTimer, ...Object.values(later)].forEach(clearTimeout); ['#live', '#spareLive', '#burstLive', '#picLive', '#holdLive'].forEach((id) => write(id, ''));
     hush(() => { setTemp(); if (base) setHold(); setSpare(); setBurst(); setPicture(); });
     try { localStorage.setItem('lang', hi ? 'hi' : 'en'); } catch {}
   }

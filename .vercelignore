@@ -9,3 +9,4 @@ swarm.py
 tasks.json
 .swarm/
 .claude/
+half-a-degree/

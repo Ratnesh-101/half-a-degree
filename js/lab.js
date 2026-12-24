@@ -30,7 +30,7 @@
       '[data-q=q2]': 'एक ज़्यादा खराब खंड, या दो थोड़े बेहतर?', '[data-q=p2]': 'एक तंतु में एक खंड पर 1.2% इंसुलेशन है। दूसरे में दो पड़ोसी खंडों पर 2-2% है। अनुमान लगाइए कि कौन-सा तंतु ज़्यादा गर्मी सहेगा।', '[data-q=b2a]': 'एक खंड, 1.2%', '[data-q=b2b]': 'दो खंड, 2%',
       '[data-q=a2]': 'एक खंड वाला, जबकि उस पर इंसुलेशन कम है। वह लगभग 42.1 °C तक चलता है और जोड़ी वाला लगभग 37.9 °C पर विफल हो जाता है। इंसुलेशन कितना पतला है, इसके साथ यह भी मायने रखता है कि क्षतिग्रस्त हिस्सा कितना लंबा है।',
       '[data-q=q3]': 'कितना इंसुलेशन काफ़ी है?', '[data-q=p3]': 'तीन पड़ोसी खंड क्षतिग्रस्त कीजिए। वह सबसे कम इंसुलेशन खोजिए जिस पर संकेत 40 °C पर भी पहुँच जाए।', '[data-q=b3a]': 'साथ-साथ तीन खंड, 40 °C पर',
-      '[data-q=a3]': 'लगभग <b id="need"></b>। इस मॉडल में तीन क्षतिग्रस्त पड़ोसी खंडों को भी एक संकेत पहुँचाने के लिए सामान्य इंसुलेशन का छोटा-सा हिस्सा ही चाहिए।',
+      '[data-q=a3]': 'लगभग <b id="need">…</b>। इस मॉडल में तीन क्षतिग्रस्त पड़ोसी खंडों को भी एक संकेत पहुँचाने के लिए सामान्य इंसुलेशन का छोटा-सा हिस्सा ही चाहिए।',
       '.book h2': 'आपकी नोटबुक', '#empty': 'अभी यहाँ कुछ नहीं है। नतीजा सहेजने के लिए "इसकी सीमा खोजें" दबाइए।', '[data-q=t1]': 'तंतु', '[data-q=t2]': 'बचा इंसुलेशन', '[data-q=t3]': 'संकेत किस तापमान पर विफल', '#save': 'CSV डाउनलोड करें', '#wipe': 'नोटबुक ख़ाली करें',
       '[data-q=note]': 'नोटबुक इसी टैब में रहती है और टैब बंद करने पर मिट जाती है। प्रयोगशाला का तापमान शरीर के सुरक्षित तापमान से ज़्यादा तक जाता है, ताकि दिखे कि मॉडल कहाँ विफल होता है। प्रयोगशाला में मुख्य पेज वाला ही तंत्रिका मॉडल है और सीमाएँ भी वही हैं: शरीर की मोटर तंत्रिका का एक तंतु, अकेले संकेत, और सूजन शामिल नहीं। यह चिकित्सा सलाह नहीं है।',
     },
@@ -70,7 +70,12 @@
     $('.lab-top').style.setProperty('--field', +heat.value < 38 ? mix(COOL, ROSE, +heat.value - 37) : mix(ROSE, HOT, (+heat.value - 38) / 6));
     $('#find').textContent = searching ? L.busy : L.find; $('#find').setAttribute('aria-disabled', String(!!searching));
   }
-  function write(text) { if ($('#result').textContent !== text) $('#result').textContent = text; }
+  let liveTimer, quiet = false;
+  function write(text) {
+    if ($('#result').textContent === text) return;
+    $('#result').textContent = text; clearTimeout(liveTimer);
+    if (quiet) $('#resultLive').textContent = ''; else liveTimer = setTimeout(() => { $('#resultLive').textContent = text; }, 600);
+  }
   function say() { if (limit) write(L.limit(limit)); else if (shown) write(shown.ok ? L.ok(shown.T, shown.late) : L.lost(shown.T)); }
   function paint(r) { gaps.forEach((g, i) => { const v = r.peak[FIRST + i]; g.className = v > -20 ? 'on' : v > -50 ? 'weak' : ''; }); }
   async function test() {
@@ -107,11 +112,12 @@
   function notebook() {
     try { sessionStorage.setItem('lab', JSON.stringify(book)); } catch {}
     $('#empty').hidden = book.length > 0; $('#full').hidden = !book.length;
-    $('#rows').replaceChildren(...book.map((x) => {
-      const tr = document.createElement('tr'), pic = document.createElement('span'), bad = x.h.flatMap((b, i) => b ? [i + 1] : []);
+    $('#rows').textContent = ''; $('#rows').append(...book.map((x) => {
+      const tr = document.createElement('tr'); tr.setAttribute('role', 'row');
+      const pic = document.createElement('span'), bad = x.h.flatMap((b, i) => b ? [i + 1] : []);
       pic.className = 'mini'; pic.setAttribute('role', 'img'); pic.setAttribute('aria-label', L.fibre(bad));
       pic.append(...x.h.map((b) => { const e = document.createElement('b'); if (b) e.className = 'hurt'; return e; }));
-      [pic, bad.length ? x.pct.toFixed(1) + '%' : L.none, L.cell(x.out)].forEach((v, i) => { const td = document.createElement('td'); td.dataset.l = $(`[data-q=t${i + 1}]`).textContent; td.append(v); tr.append(td); });
+      [pic, bad.length ? x.pct.toFixed(1) + '%' : L.none, L.cell(x.out)].forEach((v, i) => { const td = document.createElement('td'); td.setAttribute('role', 'cell'); td.dataset.l = $(`[data-q=t${i + 1}]`).textContent; td.append(v); tr.append(td); });
       return tr;
     }));
   }
@@ -150,15 +156,16 @@
 
   // language
   const page = Object.entries(HI.page).map(([q, hi]) => ({ e: $(q), en: $(q).innerHTML, hi }));
-  const sums = [...document.querySelectorAll('summary')], stripEn = strip.getAttribute('aria-label');
-  let need = '';
+  const sums = [...document.querySelectorAll('summary')], stripEn = strip.getAttribute('aria-label'), navEn = $('.lab-nav').getAttribute('aria-label');
+  let need = '…';
   function setLang(hi) {
     L = hi ? HI : EN; document.documentElement.lang = hi ? 'hi' : 'en'; document.title = L.title;
     page.forEach((p) => { p.e.innerHTML = hi ? p.hi : p.en; }); $('#need').textContent = need;
     sums.forEach((e) => { e.textContent = hi ? 'उत्तर देखें' : 'Show the answer'; });
     strip.setAttribute('aria-label', hi ? 'तंतु के खंड। क्षतिग्रस्त या ठीक करने के लिए दबाइए।' : stripEn);
+    $('.lab-nav').setAttribute('aria-label', hi ? 'पेज विकल्प' : navEn);
     $('#lang').textContent = L.other; $('#lang').lang = hi ? 'en' : 'hi'; $('#copy').textContent = L.copy; $('#home').href = 'index.html?lang=' + (hi ? 'hi' : 'en');
-    labels(); say(); notebook(); remember();
+    labels(); quiet = true; say(); quiet = false; notebook(); remember();
   }
   $('#lang').onclick = () => { const hi = L === EN; setLang(hi); try { localStorage.setItem('lang', hi ? 'hi' : 'en'); } catch {} };
   let saved = null; try { saved = localStorage.getItem('lang'); } catch {}

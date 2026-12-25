@@ -2,26 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Half a degree</title>
-<meta name="claude:search" content="An interactive explainer about heat sensitivity in multiple sclerosis. Move a temperature slider and watch a signal pass or fail in a healthy and a damaged nerve fibre, test which channel gate causes the failure, and see how much warming a fibre can take. Blue nerve drawings on a background that warms from pale blue to orange.">
-<meta name="color-scheme" content="light">
 <meta name="description" content="Warm a damaged nerve by half a degree and its signal dies. Cool it and the signal returns. A live simulation of heat sensitivity in multiple sclerosis.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Half a degree">
+<meta property="og:description" content="Warm a damaged nerve by half a degree and its signal dies. Cool it and the signal returns. A live simulation of heat sensitivity in multiple sclerosis.">
+<meta property="og:image" content="https://half-a-degree.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11243d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311243d'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffbf1f'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
 </head>
 <body>
-<a class="skip" href="#temp">Skip to the temperature control</a>
-<main>
-<section class="stage" id="stage">
-  <nav class="tools" aria-label="Page options">
-    <button type="button" id="sound">Turn sound on</button>
-    <button type="button" id="lang" lang="hi">हिन्दी</button>
+<a class="skip" href="#main" data-t="skip">Skip to the content</a>
+<header class="bar">
+  <a class="brand" href="index.html"><i aria-hidden="true"></i><span data-t="brand">Half a degree</span></a>
+  <nav class="menu" aria-label="Main menu" data-ta="menu">
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg><span data-t="navHome">Home</span></a>
+    <a href="learn.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.500 6 4.500 3 5.500v13c3-1 6.500-1 9 1 2.500-2 6-2 9-1v-13c-3-1-6.500-1-9 1zm0 0v13"/></svg><span data-t="navLearn">Learn</span></a>
+    <a href="experiments.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l3-8 4 14 3-6h4"/></svg><span data-t="navExp">Experiments</span></a>
+    <a href="lab.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3M19 12h3M8.500 12h7"/><rect x="5" y="7" width="3.500" height="10"/><rect x="15.500" y="7" width="3.500" height="10"/></svg><span data-t="navLab">Nerve lab</span></a>
+    <a href="challenges.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8"/></svg><span data-t="navChal">Challenges</span></a>
+    <a href="evidence.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16l4-5 3 2.500L20 7"/></svg><span data-t="navEv">Evidence</span></a>
+    <a href="classroom.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20l4-4 4 4"/></svg><span data-t="navCls">Classroom</span></a>
   </nav>
-  <header>
+  <div class="tools"><button type="button" id="sound">Turn sound on</button><button type="button" id="lang" lang="hi">हिन्दी</button></div>
+</header>
+<main id="main" tabindex="-1">
+<section class="stage" id="stage">
+  <div class="opening">
     <h1>Half a degree</h1>
     <p>Warm the damaged nerve fibre below from 37.0 to 37.5&nbsp;°C. Its signal dies. Cool it, and the signal comes back. This may be one reason heat makes symptoms worse for many people with multiple sclerosis (MS).</p>
-  </header>
+  </div>
   <noscript><p class="note">This page needs JavaScript to run the simulation. The text below still explains the idea.</p></noscript>
 
   <div class="fibres">
@@ -35,6 +50,8 @@
     </figure>
   </div>
 
+  <p class="then"><span id="thenSay">Press + five times and watch the lower fibre.</span> <a class="plain solid" id="thenGo" href="learn.html#4" hidden data-t="thenGo">Find out why</a></p>
+
   <div class="dial">
     <label for="temp">Body temperature</label>
     <output id="tempOut" aria-live="off" for="temp">37.0 °C</output>
@@ -46,7 +63,7 @@
       </div>
       <button type="button" id="warmer" aria-label="Warmer by 0.1 degrees">+</button>
     </div>
-    <button type="button" class="plain" id="play">Pause</button>
+    <button type="button" class="plain" id="play" data-play>Pause</button>
   </div>
   <p class="sr" id="live" aria-live="polite"></p>
   <p class="note" id="borderline">Slowed about 2,000 times. The grey trail marks how far the signal got. The damaged segments keep about 2% of their insulation. This fibre was chosen because it sits right at the edge. Most fibres, healthy or damaged, would not flip over half a degree.</p>
@@ -55,200 +72,39 @@
 <section class="read">
   <h2>What this has to do with MS</h2>
   <p>In multiple sclerosis (MS) the immune system strips the insulation, called myelin, from nerve fibres. Around 6 in 10 people with MS report that heat makes their symptoms worse for a while, according to the <a href="https://mstrust.org.uk/node/870">MS Trust</a>. The symptoms ease as they cool down. It is known as Uhthoff's phenomenon. It can feel like a relapse, but it is a temporary effect of temperature on nerves that were already damaged.</p>
+  <p data-t="msEye">In 1890 the eye doctor Wilhelm Uhthoff noticed that some people with MS saw less clearly for a while after exercise. As an illustration, you can <a href="experiments.html#picture">watch a picture break up</a> as the fibres warm.</p>
   <p>In 1973 Michael Rasminsky warmed damaged rat nerve fibres and found that half a degree could be enough to stop a signal. The simulation above shows how that can happen.</p>
 </section>
 
-<section class="gates" id="gates">
-  <div class="intro">
-    <h2>Find the part that fails</h2>
-    <p>Channels are tiny pores in the wall of a nerve fibre, and gates open and shut them. Three kinds of gate shape a signal, and warming speeds up all of them. Here the fibre is at 38&nbsp;°C and the signal is lost. Hold one kind of gate at its 37&nbsp;°C speed and see whether the signal gets through. Guess before you press.</p>
-  </div>
-  <div class="bench">
-    <fieldset id="holds">
-      <legend>Hold at 37 °C speed</legend>
-      <label><input type="radio" name="hold" value="" checked><span>Nothing</span><em></em></label>
-      <label><input type="radio" name="hold" value="m"><span>The gate that opens sodium channels</span><em></em></label>
-      <label><input type="radio" name="hold" value="h"><span>The gate that shuts sodium channels</span><em></em></label>
-      <label><input type="radio" name="hold" value="k"><span>The slow potassium gate</span><em></em></label>
-    </fieldset>
-    <figure>
-      <figcaption><span>Damaged fibre at 38 °C</span><strong id="okC" class="state"></strong></figcaption>
-      <canvas id="cvC" role="img" aria-label="Signal in the damaged fibre at 38 degrees with the chosen gate held"></canvas>
-    </figure>
-  </div>
-  <div class="why">
-    <figure class="plot">
-      <figcaption id="inaCap">Sodium current at the last healthy gap before the damage</figcaption>
-      <p class="sr" id="holdLive" aria-live="polite"></p>
-      <svg id="inaPlot" viewBox="0 0 560 260" role="img" aria-labelledby="inaCap inaText"></svg>
-    </figure>
-    <div>
-      <p id="inaText"></p>
-      <p>A signal hops along the fibre between gaps in the insulation. At each gap, a surge of sodium current has to charge the next stretch. Damaged stretches leak and soak up more charge, so they need nearly all of the surge. Warming shuts the sodium channels sooner, the surge ends early, and the next gap never fires.</p>
-    </div>
-  </div>
+<section class="doors">
+  <h2 data-t="doorsH">Now try it yourself</h2>
+  <ol>
+    <li><a href="learn.html"><strong data-t="navLearn">Learn</strong><span data-t="d4">Short lessons, from what a nerve signal is to what this model cannot tell you.</span><em id="goLearn"></em></a></li>
+    <li><a href="experiments.html"><strong data-t="navExp">Experiments</strong><span data-t="d1">Find the gate that fails, send a burst, and send a picture through 784 fibres.</span></a></li>
+    <li><a href="lab.html"><strong data-t="navLab">Nerve lab</strong><span data-t="d2">Damage any segments you like and measure how much heat your fibre can take.</span></a></li>
+    <li><a href="challenges.html"><strong data-t="navChal">Challenges</strong><span data-t="d3">Save a failing fibre with as few repairs as you can.</span><em id="goChal"></em></a></li>
+    <li><a href="evidence.html"><strong data-t="navEv">Evidence</strong><span data-t="d5">See how sure we are, what is left out, and check the data yourself.</span></a></li>
+    <li><a href="classroom.html"><strong data-t="navCls">Classroom</strong><span data-t="d6">Teach it: a 30-minute lesson plan and printable worksheets.</span></a></li>
+  </ol>
 </section>
 
-<section class="picture" id="picture">
-  <div class="intro">
-    <h2>From one fibre to a picture</h2>
-    <p>In 1890 the eye doctor Wilhelm Uhthoff noticed that some people with MS saw less clearly for a while after exercise <a href="#r7">[7]</a>. Here a letter is sent through 784 fibres, one for each square. Each fibre is damaged by a slightly different amount, so each fails at its own temperature.</p>
-  </div>
-  <div class="controls">
-    <fieldset id="levels" class="pick wide-pick">
-      <legend>Damage</legend>
-      <label><input type="radio" name="level" value="mild"><span>Mild</span></label>
-      <label><input type="radio" name="level" value="medium" checked><span>Medium</span></label>
-      <label><input type="radio" name="level" value="severe"><span>Severe</span></label>
-    </fieldset>
-    <div class="ins">
-      <label for="ptemp">Body temperature</label>
-      <output id="ptempOut" aria-live="off" for="ptemp"></output>
-      <input type="range" id="ptemp" min="36" max="40" step="0.1" value="39.5">
-    </div>
-  </div>
-  <div class="pair">
-    <figure><figcaption>Sent</figcaption><canvas id="picA" width="448" height="448" role="img" aria-label="A large letter E made of squares"></canvas></figure>
-    <figure><figcaption>Arrives</figcaption><canvas id="picB" width="448" height="448" role="img" aria-label="The same letter with a grey square for every fibre whose signal is lost"></canvas></figure>
-    <div>
-      <p class="answer" id="picText"></p>
-      <p class="sr" id="picLive" aria-live="polite"></p>
-      <p>With mild damage, nothing is lost. With medium damage, each extra degree costs more than the last. With severe damage, much is already lost at 37&nbsp;°C. Near the edge, a small difference in insulation decides everything.</p>
-      <p>This is an illustration, not a view through someone's eyes. We chose how the damage is spread; it does not come from patients. A real optic nerve does not carry a picture as squares.</p>
-    </div>
-  </div>
-</section>
-
-<section class="busy" id="busy">
-  <div class="intro">
-    <h2>Real nerves send bursts</h2>
-    <p>A nerve rarely sends just one signal. This fibre is less damaged than the first one, and single signals still get through at 38.5&nbsp;°C. Send it ten in quick succession and see how many arrive.</p>
-  </div>
-  <div class="controls">
-    <fieldset id="rates" class="pick">
-      <legend>Signals per second</legend>
-      <label><input type="radio" name="rate" value="10"><span>10</span></label>
-      <label><input type="radio" name="rate" value="50"><span>50</span></label>
-      <label><input type="radio" name="rate" value="100" checked><span>100</span></label>
-      <label><input type="radio" name="rate" value="150"><span>150</span></label>
-      <label><input type="radio" name="rate" value="200"><span>200</span></label>
-    </fieldset>
-    <div class="ins">
-      <label for="btemp">Body temperature</label>
-      <output id="btempOut" aria-live="off" for="btemp"></output>
-      <input type="range" id="btemp" min="36" max="40" step="0.1" value="38">
-    </div>
-  </div>
-  <div class="tally">
-    <div class="row"><span>Sent</span><div class="dots" id="dSent" aria-hidden="true"></div></div>
-    <div class="row"><span>Healthy fibre</span><div class="dots" id="dGood" aria-hidden="true"></div></div>
-    <div class="row"><span>Damaged fibre</span><div class="dots" id="dBad" aria-hidden="true"></div></div>
-    <button type="button" class="plain" id="burst">Send ten signals</button>
-  </div>
-  <p class="answer" id="burstText"></p>
-  <p class="sr" id="burstLive" aria-live="polite"></p>
-  <p>At high rates the first few get through, then signals start to drop. Sometimes a few later ones recover. Two leftovers from each signal are to blame. The fibre stays slightly charged, which keeps some sodium channels shut. And slow potassium gates stay partly open, which holds the next signal back.</p>
-  <details class="deeper">
-    <summary>Go deeper: reset one gate</summary>
-    <fieldset id="reset" class="pick wide-pick">
-      <legend>Reset before each signal</legend>
-      <label><input type="radio" name="reset" value="" checked><span>Nothing</span></label>
-      <label><input type="radio" name="reset" value="h"><span>Shutting gate</span></label>
-      <label><input type="radio" name="reset" value="k"><span>Potassium gate</span></label>
-    </fieldset>
-    <p>Only a model can do this. Reset the shutting gate, and most of a fast burst comes back, but at 50 a second it barely helps. Reset the slow potassium gate, and at 50 a second the whole burst comes back. At 100 a second or more, though, even the healthy fibre starts firing by itself, so arrivals cannot be counted. That gate costs a damaged fibre some signals, but it stops nerves firing on their own.</p>
-  </details>
-</section>
-
-<section class="teach" id="teach">
-  <h2>Take it further</h2>
-  <p><a href="lab.html?lang=en" class="lab-link">Open the nerve lab</a> to damage any segments you like and test how much heat your own fibre can take.</p>
-  <p class="sheets">For classrooms: a 30-minute worksheet with predictions, tests and an answer page. Print it in <a href="worksheet.html" lang="en">English</a> or <a href="worksheet-hi.html" lang="hi">हिन्दी</a>.</p>
-</section>
-
-<section class="sure" id="sure">
-  <h2>How sure are we?</h2>
-  <dl class="gist">
-    <div><dt>Most solid</dt><dd>The cause, within this model. The same gate was behind the lost signal in all 30 versions, and in eight more tests with other temperature settings.</dd></div>
-    <div><dt>Least certain</dt><dd>The exact figures. Here one damaged segment fails at about <span data-c="crit1"></span> of normal insulation, a third of the published 2.7%.</dd></div>
-    <div><dt>Left out</dt><dd>The person. This is one fibre from a motor nerve model, not a brain with MS.</dd></div>
-  </dl>
-  <details id="evidence">
-  <summary>See the evidence in full</summary>
-  <table role="table">
-    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Published finding</th><th role="columnheader" scope="col">What this model does</th></tr></thead>
-    <tbody role="rowgroup">
-      <tr role="row"><td role="cell">Warming by 0.5 °C can reversibly block a damaged fibre <a href="#r1">[1]</a></td><td role="cell">Some fibres pass at 37.0 °C and fail at 37.5 °C, but only within a narrow range of damage. A narrow range like this is expected in any model where the failure point shifts smoothly, so it is not proof on its own.</td></tr>
-      <tr role="row"><td role="cell">One damaged segment still conducts until its myelin is below 2.7% of normal <a href="#r2">[2]</a></td><td role="cell">Same pattern, but about <span data-c="crit1"></span> at 37 °C in the 10 µm fibre. That is a third of their figure.</td></tr>
-      <tr role="row"><td role="cell">Two damaged segments do more harm than the two added together, side by side or with a healthy one between <a href="#r2">[2]</a></td><td role="cell">Yes for delay. With 3% of the insulation left, two side by side delay the signal 2.3 times as much as one does, and 2.2 times with a healthy segment between. For heat, spacing matters more: the spaced pair lasted 4.5 to 6.7 °C longer in ten versions.</td></tr>
-      <tr role="row"><td role="cell">Healthy nerves carry signals about 5% faster per degree between 29 and 38 °C <a href="#r6">[6]</a></td><td role="cell">Right direction, but smaller: about 4% per degree.</td></tr>
-      <tr role="row"><td role="cell">The failure temperature changes steeply with damage <a href="#r3">[3]</a></td><td role="cell">Yes. See the chart below.</td></tr>
-    </tbody>
-  </table>
-  <div class="cols full">
-  <div><h3>What we tested</h3>
-  <p>The gate experiment gave the same answer in all 30 versions we ran: two fibre sizes, one to three damaged segments, and five sets of assumptions. Only holding the gate that shuts sodium channels rescued the signal, at every whole degree from 38 to 44 °C. It also held in one fibre when we changed how strongly temperature speeds up the sodium gates, in eight other combinations. The exact insulation figures shift a lot between versions. The direction does not.</p>
-  <p>For bursts we took fibres whose single signals fail at 39 °C and sent them ten signals, 100 or 200 a second. In 24 versions, fewer arrived at 38.5 °C than at 37 °C every time. Part of that drop is built in, because 38.5 °C is close to where we set the limit. In the same 24, resetting the shutting gate let more through in all 48 runs, and all ten in 44. We left out the other six versions, which assume extra sodium channels, because there one stimulus could set off several signals. An earlier model also found that damaged fibres fail at lower signal rates <a href="#r3">[3]</a>.</p>
-  </div>
-  <div><h3 id="limits">What this does not show</h3>
-  <ul>
-    <li>The model was built for motor nerves in the body. MS damages the brain, spinal cord and optic nerves, whose fibres differ.</li>
-    <li>Only a narrow range of damage flips between 36 and 40 °C, so this alone does not explain how many people feel the heat, or how strongly.</li>
-    <li>It leaves out inflammation, the changes in channels that follow damage, and the fast potassium channels that damage can expose.</li>
-    <li>Other causes have been proposed. One is that warming shifts the resting voltage of the fibre <a href="#r4">[4]</a>. When we added a downward shift of 1 to 3 mV per degree, two test fibres with one damaged segment failed 0.5 to 0.9 °C sooner, so it would add to this effect.</li>
-  </ul>
-  </div>
-  </div>
-<div class="spare" id="spare">
-  <div class="intro">
-    <h3>Degrees to spare</h3>
-    <p>How far above 37&nbsp;°C can a fibre warm before its signal fails? Change how much insulation is left, and how many neighbouring segments are damaged.</p>
-  </div>
-  <div class="controls">
-    <fieldset id="segs" class="pick">
-      <legend>Damaged segments in a row</legend>
-      <label><input type="radio" name="n" value="1"><span>1</span></label>
-      <label><input type="radio" name="n" value="2" checked><span>2</span></label>
-      <label><input type="radio" name="n" value="3"><span>3</span></label>
-    </fieldset>
-    <div class="ins">
-      <label for="ins">Insulation left on them</label>
-      <output id="insOut" aria-live="off" for="ins"></output>
-      <input type="range" id="ins" min="0" max="36" step="0.25" value="19.5">
-    </div>
-  </div>
-  <p class="answer" id="spareText"></p>
-  <p class="sr" id="spareLive" aria-live="polite"></p>
-  <figure class="plot wide">
-    <svg id="sparePlot" viewBox="0 0 900 400" role="img" aria-label="Chart of degrees to spare against insulation left. The value for your settings is written above."></svg>
-    <figcaption id="spareCap"></figcaption>
-  </figure>
-  <p>The line is steep. Near the edge, a small difference in insulation decides whether a fibre has several degrees to spare or none. This describes the model. It is not a treatment, and real repair does not add insulation in this smooth way.</p>
-</div>
-  </details>
-  <div class="cols end">
-  <div><h3>If heat affects you</h3>
-  <p>This page explains a mechanism and cannot tell you what is causing your symptoms. The MS Trust has <a href="https://mstrust.org.uk/node/870">a guide to heat sensitivity</a>. Contact your doctor or MS team if symptoms are new or much worse, last longer than usual, do not ease after cooling, or come with a fever or signs of infection.</p>
-  </div>
-  <div><h3>Method and sources</h3>
-  <p>The signals are calculated in your browser with the double-cable nerve model of McIntyre, Richardson and Grill <a href="#r5">[5]</a>, rewritten in JavaScript and checked against a C version of the same model in 214 cases. That checks the code, not the biology. The code, tests and data are <span id="repo"><a href="https://github.com/Ratnesh-101/half-a-degree">in the project repository</a></span>, and the <a href="report.pdf" download>research report</a> gives the full method and results. AI tools (Claude) helped with the idea, code, tests, analysis, text and Hindi translation. Adaption (model glm-5.2) wrote one test file, a Gemini model through Antigravity reviewed it, and Antigravity drafted a README edit and checked the video script and screenshots. ASI:One reviewed numbers and accessibility. Burst results were calculated in advance.</p>
-  <ol class="refs" lang="en">
-    <li id="r1">Rasminsky M. <a href="https://scilit.com/publications/0e23bd8f939b9551b478e10ad5e88a8e">The effects of temperature on conduction in demyelinated single nerve fibers</a>. <i>Archives of Neurology</i>, 1973; 28: 287–292.</li>
-    <li id="r2">Koles ZJ, Rasminsky M. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1331199">A computer simulation of conduction in demyelinated nerve fibres</a>. <i>Journal of Physiology</i>, 1972; 227: 351–364.</li>
-    <li id="r3">Schauf CL, Davis FA. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC494594">Impulse conduction in multiple sclerosis: a theoretical basis for modification by temperature and pharmacological agents</a>. <i>Journal of Neurology, Neurosurgery, and Psychiatry</i>, 1974; 37: 152–161.</li>
-    <li id="r4">Austerschmidt LJ, Khan A, Plant DO, et al. <a href="https://doi.org/10.1038/s41598-020-69728-y">The effects of temperature on the biophysical properties of optic nerve F-fibres</a>. <i>Scientific Reports</i>, 2020; 10: 12755.</li>
-    <li id="r5">McIntyre CC, Richardson AG, Grill WM. <a href="https://doi.org/10.1152/jn.00353.2001">Modeling the excitability of mammalian nerve fibers: influence of afterpotentials on the recovery cycle</a>. <i>Journal of Neurophysiology</i>, 2002; 87: 995–1006.</li>
-    <li id="r6">Krustev S, Daskalova M, Stephanova D. <a href="https://core.ac.uk/download/389003788.pdf">Temperature effects on simulated human internodal action potentials and their defining current kinetics</a>. <i>Scripta Scientifica Medica</i>, 2013; 45(4): 36–40. Reports the 5% figure from earlier measurements.</li>
-    <li id="r7">Opara JA, Brola W, Wylegala AA, Wylegala E. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5152601">Uhthoff's phenomenon 125 years later: what do we know today?</a> <i>Journal of Medicine and Life</i>, 2016; 9(1): 101–105.</li>
-  </ol></div>
-  </div>
+<section class="care">
+  <h2 data-t="careH">If heat affects you</h2>
+  <p data-t="careP">This site explains a mechanism and cannot tell you what is causing your symptoms. The MS Trust has <a href="https://mstrust.org.uk/node/870">a guide to heat sensitivity</a>. Contact your doctor or MS team if symptoms are new or much worse, last longer than usual, do not ease after cooling, or come with a fever or signs of infection.</p>
 </section>
 </main>
+<footer class="foot">
+  <p data-t="footNote">A model of one nerve fibre, not medical advice. If heat affects you, read <a href="https://mstrust.org.uk/node/870">the MS Trust guide</a> or ask your doctor or MS team.</p>
+  <ul>
+    <li><a href="evidence.html" data-t="navEv">Evidence</a></li>
+    <li><a href="classroom.html" data-t="navCls">Classroom</a></li>
+    <li><a href="report.pdf" download data-t="footReport">Research report (PDF)</a></li>
+    <li><a href="https://github.com/Ratnesh-101/half-a-degree" data-t="footCode">Code and data</a></li>
+  </ul>
+</footer>
 <script src="js/engine.js"></script>
-<script src="data/curves.js"></script>
-<script src="data/burst.js"></script>
-<script src="js/picture.js"></script>
 <script src="js/hi.js"></script>
-<script src="js/app.js"></script>
+<script src="js/core.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

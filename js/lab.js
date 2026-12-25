@@ -12,17 +12,17 @@
     fibre: (a) => a.length ? `Damaged segments: ${a.join(', ')}` : 'All segments healthy',
   };
   const HI = {
-    deg: ' डिग्री सेल्सियस', pct: ' प्रतिशत', other: 'English', title: 'तंत्रिका प्रयोगशाला: आधा डिग्री',
+    deg: ' डिग्री सेल्सियस', pct: ' प्रतिशत', other: 'English', title: 'तंत्रिका लैब: आधा डिग्री',
     seg: (i, bad) => `खंड ${i}, ${bad ? 'क्षतिग्रस्त' : 'स्वस्थ'}`,
     ok: (T, ms) => `${T} °C पर संकेत पहुँच जाता है${ms >= .005 ? `, स्वस्थ तंतु से ${ms.toFixed(2)} मिलीसेकंड देर से` : ''}।`,
     lost: (T) => `${T} °C पर संकेत खो जाता है।`,
     busy: 'खोज रहे हैं…', find: 'इसकी सीमा खोजें',
-    limit: (t) => t === 'never' ? `यह तंतु ${HIGH} °C पर भी काम करता है। प्रयोगशाला में इससे ज़्यादा तापमान नहीं है।` : t === 'always' ? `यह तंतु ${LOW} °C पर ही विफल हो जाता है।` : `यह तंतु लगभग ${t} °C पर विफल हो जाता है।`,
+    limit: (t) => t === 'never' ? `यह तंतु ${HIGH} °C पर भी काम करता है। लैब में इससे ज़्यादा तापमान नहीं है।` : t === 'always' ? `यह तंतु ${LOW} °C पर ही विफल हो जाता है।` : `यह तंतु लगभग ${t} °C पर विफल हो जाता है।`,
     cell: (t) => t === 'never' ? `${HIGH} °C पर भी काम करता है` : t === 'always' ? `${LOW} °C पर भी विफल` : `${t} °C`,
     copied: 'नतीजे कॉपी हो गए', failed: 'यहाँ कॉपी करना संभव नहीं है', copy: 'नतीजे कॉपी करें', none: 'कोई क्षति नहीं',
     fibre: (a) => a.length ? `क्षतिग्रस्त खंड: ${a.join(', ')}` : 'सभी खंड स्वस्थ',
     page: {
-      '#home': 'आधा डिग्री', h1: 'तंत्रिका प्रयोगशाला', '.lead': 'जिस खंड को चाहें क्षतिग्रस्त कीजिए, फिर पता लगाइए कि आपका तंतु कितनी गर्मी सह सकता है।',
+      '.lab-top h1': 'तंत्रिका लैब', '.lead': 'जिस खंड को चाहें क्षतिग्रस्त कीजिए, फिर पता लगाइए कि आपका तंतु कितनी गर्मी सह सकता है।',
       '.hint': 'किसी खंड को क्षतिग्रस्त करने के लिए दबाइए। ठीक करने के लिए फिर दबाइए। गोल बिंदु खंडों के बीच के अंतराल दिखाते हैं। पीला बिंदु मतलब वह अंतराल सक्रिय हुआ। आधा भरा बिंदु मतलब वहाँ संकेत कमज़ोर था।',
       'label[for=left]': 'क्षतिग्रस्त खंडों पर बचा इंसुलेशन', 'label[for=heat]': 'तापमान', '#clear': 'सब ठीक करें', '.ask h2': 'ये सवाल आज़माइए',
       '[data-q=q1]': 'क्षति पास-पास हो तो ज़्यादा नुकसान है या दूर-दूर?', '[data-q=p1]': 'दोनों तंतुओं में दो खंडों पर 2% इंसुलेशन बचा है। दोनों की सीमा खोजिए।', '[data-q=b1a]': 'पास-पास', '[data-q=b1b]': 'बीच में एक स्वस्थ खंड',
@@ -32,26 +32,17 @@
       '[data-q=q3]': 'कितना इंसुलेशन काफ़ी है?', '[data-q=p3]': 'तीन पड़ोसी खंड क्षतिग्रस्त कीजिए। वह सबसे कम इंसुलेशन खोजिए जिस पर संकेत 40 °C पर भी पहुँच जाए।', '[data-q=b3a]': 'साथ-साथ तीन खंड, 40 °C पर',
       '[data-q=a3]': 'लगभग <b id="need">…</b>। इस मॉडल में तीन क्षतिग्रस्त पड़ोसी खंडों को भी एक संकेत पहुँचाने के लिए सामान्य इंसुलेशन का छोटा-सा हिस्सा ही चाहिए।',
       '.book h2': 'आपकी नोटबुक', '#empty': 'अभी यहाँ कुछ नहीं है। नतीजा सहेजने के लिए "इसकी सीमा खोजें" दबाइए।', '[data-q=t1]': 'तंतु', '[data-q=t2]': 'बचा इंसुलेशन', '[data-q=t3]': 'संकेत किस तापमान पर विफल', '#save': 'CSV डाउनलोड करें', '#wipe': 'नोटबुक ख़ाली करें',
-      '[data-q=note]': 'नोटबुक इसी टैब में रहती है और टैब बंद करने पर मिट जाती है। प्रयोगशाला का तापमान शरीर के सुरक्षित तापमान से ज़्यादा तक जाता है, ताकि दिखे कि मॉडल कहाँ विफल होता है। प्रयोगशाला में मुख्य पेज वाला ही तंत्रिका मॉडल है और सीमाएँ भी वही हैं: शरीर की मोटर तंत्रिका का एक तंतु, अकेले संकेत, और सूजन शामिल नहीं। यह चिकित्सा सलाह नहीं है।',
+      '[data-q=kept]': 'नोटबुक में सहेजा गया', '[data-q=undo]': 'मेरे नतीजे वापस लाएँ',
+      '[data-q=note]': 'नोटबुक इसी टैब में रहती है और टैब बंद करने पर मिट जाती है। लैब का तापमान शरीर के सुरक्षित तापमान से ज़्यादा तक जाता है, ताकि दिखे कि मॉडल कहाँ विफल होता है। लैब में मुख्य पेज वाला ही तंत्रिका मॉडल है और सीमाएँ भी वही हैं: शरीर की मोटर तंत्रिका का एक तंतु, अकेले संकेत, और सूजन शामिल नहीं। यह चिकित्सा सलाह नहीं है।',
     },
   };
   let L = EN;
 
-  // simulation, off the main thread when possible: one job at a time, and a newer test replaces a waiting one
-  let worker = null, busy = null, queue = [];
-  try { worker = new Worker('js/worker.js'); } catch { worker = null; }
-  function finish(r) { const j = busy; busy = null; if (j) j.done(r); pump(); }
-  if (worker) {
-    worker.onmessage = (e) => finish(e.data.r);
-    worker.onerror = (e) => { e.preventDefault(); worker = null; const j = busy; busy = null; if (j) queue.unshift(j); pump(); };
-  }
-  function pump() {
-    if (busy || !queue.length) return;
-    busy = queue.shift();
-    if (worker) worker.postMessage({ key: 0, o: busy.o }); else setTimeout(() => finish(Axon.run(busy.o)));
-  }
-  const run = (o, slot = 'user') => new Promise((done) => { const job = { o, slot, done }; if (slot === 'user') queue.unshift(job); else queue.push(job); pump(); });
-  const drop = () => { queue = queue.filter((j) => j.slot !== 'user'); };
+  // the user's newest test goes first; the page's own background sums wait
+  let line = [], going = false;
+  function pump() { if (going || !line.length) return; going = true; const j = line.shift(); App.run(j.o, 'lab').then((r) => { going = false; j.done(r); pump(); }); }
+  const run = (o, slot = 'user') => new Promise((done) => { const job = { o, slot, done }; if (slot === 'user') line.unshift(job); else line.push(job); pump(); });
+  const drop = () => { line = line.filter((j) => j.slot !== 'user'); };
   const healthy = new Map();
   async function onTime(T) { if (!healthy.has(T)) healthy.set(T, (await run({ T, n: 0 })).fired[27]); return healthy.get(T); }
 
@@ -79,7 +70,7 @@
   function say() { if (limit) write(L.limit(limit)); else if (shown) write(shown.ok ? L.ok(shown.T, shown.late) : L.lost(shown.T)); }
   function paint(r) { gaps.forEach((g, i) => { const v = r.peak[FIRST + i]; g.className = v > -20 ? 'on' : v > -50 ? 'weak' : ''; }); }
   async function test() {
-    const mine = ++turn, T = +heat.value; drop(); searching = 0; limit = null; labels(); remember();
+    const mine = ++turn, T = +heat.value; drop(); searching = 0; limit = null; $('#kept').hidden = true; labels(); remember();
     const r = await run({ T, segments: segments(hurt, +left.value) }); if (mine !== turn) return;
     const h = await onTime(T); if (mine !== turn) return;
     paint(r); shown = { ok: r.ok, T: T.toFixed(1), late: r.fired[27] - h }; say();
@@ -106,12 +97,12 @@
     if (out === 'always' || +heat.value !== +out && out !== 'never') { end = await at(+heat.value); if (!end) return; }
     searching = 0; limit = out; paint(end); shown = { ok: end.ok, T: (+heat.value).toFixed(1), late: 0 }; say();
     if (!book.some((x) => x.h.join() === h.join() && x.pct === pct)) book.push({ h, pct, out });
-    labels(); remember(); notebook();
+    labels(); remember(); notebook(); $('#resultLive').textContent = ''; clearTimeout(liveTimer); liveTimer = setTimeout(() => { $('#resultLive').textContent = $('#result').textContent; }, 300);
   }
 
   function notebook() {
     try { sessionStorage.setItem('lab', JSON.stringify(book)); } catch {}
-    $('#empty').hidden = book.length > 0; $('#full').hidden = !book.length;
+    $('#empty').hidden = book.length > 0; $('#full').hidden = !book.length; if (book.length) $('#undoBox').hidden = true; $('#kept').hidden = !limit || !book.length;
     $('#rows').textContent = ''; $('#rows').append(...book.map((x) => {
       const tr = document.createElement('tr'); tr.setAttribute('role', 'row');
       const pic = document.createElement('span'), bad = x.h.flatMap((b, i) => b ? [i + 1] : []);
@@ -133,11 +124,13 @@
     const a = document.createElement('a'), u = URL.createObjectURL(new Blob([rowsOf(',') + '\n'], { type: 'text/csv' }));
     a.href = u; a.download = 'nerve-lab.csv'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000);
   };
-  $('#wipe').onclick = () => { book = []; notebook(); $('#find').focus(); };
+  let gone = [];
+  $('#wipe').onclick = () => { gone = book; book = []; notebook(); $('#undoBox').hidden = false; $('#undo').focus(); };
+  $('#undo').onclick = () => { book = gone; notebook(); $('#wipe').focus(); };
 
   // the address holds the fibre, so a link reopens it
   function remember() {
-    const q = new URLSearchParams({ fibre: hurt.map(Number).join(''), left: left.value, temp: heat.value }); q.set('lang', L === HI ? 'hi' : 'en');
+    const q = new URLSearchParams({ fibre: hurt.map(Number).join(''), left: left.value, temp: heat.value }); if (L === HI) q.set('lang', 'hi');
     try { history.replaceState(null, '', location.pathname + '?' + q); } catch {}
   }
   function load(bits, pct, T) {
@@ -156,28 +149,20 @@
 
   // language
   const page = Object.entries(HI.page).map(([q, hi]) => ({ e: $(q), en: $(q).innerHTML, hi }));
-  const sums = [...document.querySelectorAll('summary')], stripEn = strip.getAttribute('aria-label'), navEn = $('.lab-nav').getAttribute('aria-label');
+  const sums = [...document.querySelectorAll('summary')], stripEn = strip.getAttribute('aria-label');
   let need = '…';
   function setLang(hi) {
-    L = hi ? HI : EN; document.documentElement.lang = hi ? 'hi' : 'en'; document.title = L.title;
+    L = hi ? HI : EN;
     page.forEach((p) => { p.e.innerHTML = hi ? p.hi : p.en; }); $('#need').textContent = need;
     sums.forEach((e) => { e.textContent = hi ? 'उत्तर देखें' : 'Show the answer'; });
     strip.setAttribute('aria-label', hi ? 'तंतु के खंड। क्षतिग्रस्त या ठीक करने के लिए दबाइए।' : stripEn);
-    $('.lab-nav').setAttribute('aria-label', hi ? 'पेज विकल्प' : navEn);
-    $('#lang').textContent = L.other; $('#lang').lang = hi ? 'en' : 'hi'; $('#copy').textContent = L.copy; $('#home').href = 'index.html?lang=' + (hi ? 'hi' : 'en');
+    $('#copy').textContent = L.copy;
     labels(); quiet = true; say(); quiet = false; notebook(); remember();
   }
-  $('#lang').onclick = () => { const hi = L === EN; setLang(hi); try { localStorage.setItem('lang', hi ? 'hi' : 'en'); } catch {} };
-  let saved = null; try { saved = localStorage.getItem('lang'); } catch {}
   const q = new URLSearchParams(location.search);
   load(q.get('fibre') || '00011000', q.get('left') || '2', q.get('temp') || '37');
-  setLang((/^(hi|en)$/.test(q.get('lang') || '') ? q.get('lang') : saved) === 'hi'); test();
-  addEventListener('pageshow', (e) => {
-    if (!e.persisted) return;
-    let now = null; try { now = localStorage.getItem('lang'); } catch {}
-    if (now && (now === 'hi') !== (L === HI)) setLang(now === 'hi');
-    test();
-  });
+  App.onLang(setLang); App.start({ title: HI.title }); test();
+  addEventListener('pageshow', (e) => { if (e.persisted) test(); });
 
   // the third answer comes from the model, not from typed text
   (async () => {

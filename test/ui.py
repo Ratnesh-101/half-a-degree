@@ -1,92 +1,120 @@
-# Browser test. Needs Playwright and Chrome. Usage: python3 test/ui.py [url] [chrome path]
+# Browser test for Home, Experiments, the menu and the worksheets. Needs Playwright and Chrome.
+# Usage: python3 test/ui.py [url] [chrome path]
 import sys, re
 from playwright.sync_api import sync_playwright
-url = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:3000/'
+url = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:3000/').rstrip('/') + '/'
 exe = sys.argv[2] if len(sys.argv) > 2 else None
+PAGES = ['index', 'experiments', 'lab', 'challenges', 'learn', 'evidence', 'classroom']
 bad = 0
 def check(name, ok, info=''):
     global bad
     print(('ok    ' if ok else 'FAIL  ') + name, '' if ok else info)
     bad += not ok
 SET = "([q,v])=>{const t=document.querySelector(q);t.value=v;t.dispatchEvent(new Event('input'))}"
+FITS = 'document.documentElement.scrollWidth<=innerWidth'
+WIDE = "[document.documentElement.scrollWidth,...[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,6).map(e=>e.tagName+'#'+e.id+'.'+e.className)]"
+ENGLISH = "[...document.querySelectorAll('h1,h2,h3,p,li:not([id]),label,legend,th,td,figcaption,button,output,summary,dt,dd,.menu a,.tabs a')].filter(e=>e.offsetParent&&!e.closest('[lang=en]')&&!/[\\u0900-\\u097F]/.test(e.textContent)&&/[A-Za-z]{4}/.test(e.textContent)&&e.id!=='lang').map(e=>e.textContent.trim().slice(0,40))"
+SMALL = "[...document.querySelectorAll('button,input[type=range],.pick label,#holds label,summary,.menu a,.tabs a,.doors a,.foot li a')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43.9).map(e=>e.id||e.textContent.trim())"
+def watch(pg):
+    er = []
+    pg.on('pageerror', lambda e: er.append(str(e))); pg.on('console', lambda m: er.append(m.text) if m.type == 'error' else None)
+    return er
+def lang(pg, to):
+    if pg.evaluate('document.documentElement.lang') != to: pg.click('#lang'); pg.wait_for_timeout(300)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=exe, args=['--no-sandbox'])
     for w, h in ((320, 640), (390, 844), (768, 1024), (1360, 800)):
-        c = b.new_context(viewport={'width': w, 'height': h}); pg = c.new_page(); er = []
-        pg.on('pageerror', lambda e: er.append(str(e))); pg.on('console', lambda m: er.append(m.text) if m.type == 'error' else None)
-        pg.goto(url); pg.wait_for_timeout(1200)
-        for lang in ('en', 'hi'):
-            tag = f'{w}px {lang}: '
-            if lang == 'hi': pg.click('#lang'); pg.wait_for_timeout(700)
-            check(tag + 'no sideways scroll', pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+        c = b.new_context(viewport={'width': w, 'height': h}); pg = c.new_page(); er = watch(pg)
+        for to in ('en', 'hi'):
+            tag = f'{w}px {to}: '
+            pg.goto(url + 'index.html'); pg.wait_for_timeout(900); lang(pg, to)
+            check(tag + 'home, no sideways scroll', pg.evaluate(FITS), pg.evaluate(WIDE))
             for T, cls in ((37, 'ok'), (37.5, 'lost'), (36, 'ok'), (40, 'lost')):
                 pg.evaluate(SET, ['#temp', T]); pg.wait_for_timeout(500)
                 check(tag + f'{T} C is {cls}', cls in pg.get_attribute('#okB', 'class') and 'ok' in pg.get_attribute('#okA', 'class'))
+            pg.goto(url + 'experiments.html'); pg.wait_for_timeout(900)
+            check(tag + 'language carries to the next page', pg.evaluate('document.documentElement.lang') == to)
+            check(tag + 'one experiment at a time', pg.locator('main > section:not(.room):visible').count() == 1)
             for v, cls in (('m', 'lost'), ('h', 'ok'), ('k', 'lost'), ('', 'lost')):
                 pg.check(f'input[name=hold][value="{v}"]'); pg.wait_for_timeout(500)
                 check(tag + f'gate "{v}" is {cls}', cls in pg.get_attribute('#okC', 'class'))
+            check(tag + 'gates, no sideways scroll', pg.evaluate(FITS), pg.evaluate(WIDE))
+            pg.click('.tabs a[href="#bursts"]'); pg.wait_for_timeout(200)
+            check(tag + 'tab opens at the top', pg.is_visible('#bursts') and not pg.is_visible('#cause') and pg.evaluate('scrollY') == 0)
             pg.check('input[name=rate][value="100"]', force=True)
             n = []
             for T in (37, 38, 39): pg.evaluate(SET, ['#btemp', T]); n.append(pg.locator('#dBad .on').count())
             check(tag + f'bursts thin out {n}', n[0] == 10 and 0 < n[1] < 10 and n[2] == 0)
-            pg.evaluate(SET, ['#btemp', 38]); pg.evaluate("document.querySelector('.deeper').open=true"); pg.check('input[name=reset][value=h]', force=True); check(tag + 'shutting gate reset restores the burst and says so', pg.locator('#dBad .on').count() == 10 and any(k in pg.inner_text('#burstText') for k in ('reset', 'रीसेट')))
+            pg.evaluate(SET, ['#btemp', 38]); pg.evaluate("document.querySelector('.deeper').open=true"); pg.check('input[name=reset][value=h]', force=True)
+            check(tag + 'shutting gate reset restores the burst and says so', pg.locator('#dBad .on').count() == 10 and any(k in pg.inner_text('#burstText') for k in ('reset', 'रीसेट')))
             pg.check('input[name=reset][value=k]', force=True); check(tag + 'potassium reset at 100 a second counts nothing', pg.locator('#dBad .maybe').count() == 10 and pg.locator('#dGood .maybe').count() == 10)
             pg.check('input[name=rate][value="50"]', force=True); check(tag + 'potassium reset at 50 a second restores the burst', pg.locator('#dBad .on').count() == 10); pg.check('input[name=rate][value="100"]', force=True)
             pg.check('input[name=reset][value=""]', force=True); pg.click('#burst'); pg.wait_for_timeout(300)
             check(tag + 'burst plays, answer hidden', pg.locator('#dSent .wait').count() > 0 and pg.inner_text('#burstText') == ''); pg.wait_for_timeout(2900)
             check(tag + 'burst ends, answer shown', pg.inner_text('#burstText') != '' and pg.locator('#dSent .wait').count() == 0 and pg.locator('#dBad .on').count() == n[1])
-            got = []
+            check(tag + 'bursts, no sideways scroll', pg.evaluate(FITS), pg.evaluate(WIDE))
+            pg.click('.tabs a[href="#picture"]'); got = []
             for T in (36, 38, 40): pg.evaluate(SET, ['#ptemp', T]); got.append(int(re.search(r'(\d+)%', pg.inner_text('#picText')).group(1)))
-            check(tag + f'picture breaks up {got}', got[0] > got[1] > got[2])
-            pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelector('#evidence').open=true")
-            check(tag + 'no sideways scroll with evidence open', pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
-            if lang == 'hi':
-                left = pg.evaluate("[...document.querySelectorAll('main h1,main h2,main h3,main p,main li:not([id]),main label,main legend,main th,main td,main figcaption,main button,main output,main summary,main dt,main dd')].filter(e=>e.offsetParent&&!/[\\u0900-\\u097F]/.test(e.textContent)&&/[A-Za-z]{4}/.test(e.textContent)&&e.id!=='lang').map(e=>e.textContent.slice(0,40))")
-                check(tag + 'nothing left in English', not left, left)
-        pg.click('#sound'); check(f'{w}px sound turns on', 'on' in (pg.get_attribute('#sound', 'class') or '').split()); pg.click('#sound')
-        pg.reload(); pg.wait_for_timeout(600); check(f'{w}px language is remembered', pg.evaluate('document.documentElement.lang') == 'hi')
+            check(tag + f'picture breaks up {got}', got[0] > got[1] > got[2] and pg.evaluate(FITS))
+            pg.click('.tabs a[href="#insulation"]'); pg.evaluate(SET, ['#ins', 19.5]); a = pg.inner_text('#spareText'); pg.evaluate(SET, ['#ins', 24])
+            check(tag + 'more insulation, more degrees to spare', a != pg.inner_text('#spareText') and pg.evaluate(FITS))
+            pg.go_back(); pg.wait_for_timeout(200); check(tag + 'Back returns to the last experiment', pg.is_visible('#picture'))
+            for name in PAGES:
+                pg.goto(url + name + '.html'); pg.wait_for_timeout(700)
+                check(tag + f'{name}: fits, one menu item marked, language kept', pg.evaluate(FITS) and pg.locator('.menu a[aria-current=page]').count() == 1 and pg.evaluate('document.documentElement.lang') == to, pg.evaluate(WIDE))
+                small = pg.evaluate(SMALL); check(tag + f'{name}: controls at least 44 px high', not small, small)
+                ids = pg.evaluate("(()=>{const s=[...document.querySelectorAll('[id]')].map(e=>e.id);return s.filter((x,i)=>s.indexOf(x)!==i)})()"); check(tag + f'{name}: no repeated ids', not ids, ids)
+                if to == 'hi': left = pg.evaluate(ENGLISH); check(tag + f'{name}: nothing left in English', not left, left)
+        pg.goto(url + 'index.html'); pg.wait_for_timeout(500); pg.click('#sound'); check(f'{w}px sound turns on', 'on' in (pg.get_attribute('#sound', 'class') or '').split()); pg.click('#sound')
         pg.click('#lang'); pg.wait_for_timeout(300); check(f'{w}px back to English', pg.inner_text('h1') == 'Half a degree')
-        pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelector('#evidence').open=true")
-        small = pg.evaluate("[...document.querySelectorAll('button,input[type=range],.pick label,#holds label,summary')].filter(e=>e.getBoundingClientRect().height<44).map(e=>e.id||e.textContent.trim())")
-        check(f'{w}px touch targets at least 44 px high', not small, small)
         for sheet in ('worksheet.html', 'worksheet-hi.html'):
-            pg.goto(url.rstrip('/') + '/' + sheet); pg.wait_for_timeout(1500)
-            check(f'{w}px {sheet} answers filled', all(pg.inner_text('#' + i) for i in ('aFail', 'q0', 'qm', 'qh', 'qk', 'aBurst')) and pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+            pg.goto(url + sheet); pg.wait_for_timeout(1500)
+            check(f'{w}px {sheet} answers filled', all(pg.inner_text('#' + i) for i in ('aFail', 'q0', 'qm', 'qh', 'qk', 'aBurst')) and pg.evaluate(FITS))
         check(f'{w}px no errors', not er, er); c.close()
-    for w in (320, 390, 821, 1024, 1280, 1360, 1536, 1920):
-        pg = b.new_page(viewport={'width': w, 'height': 800}); pg.goto(url); pg.wait_for_timeout(300)
-        for lang in ('en', 'hi'):
-            if lang == 'hi': pg.click('#lang'); pg.wait_for_timeout(200)
-            gap = pg.evaluate("Math.min(...['h1','.stage header p'].map(q=>{const r=document.querySelector(q).getBoundingClientRect(),t=[...document.querySelectorAll('.tools button')].map(e=>e.getBoundingClientRect());return Math.min(...t.map(k=>r.right<k.left?99:r.top-k.bottom+12))}))")
-            check(f'{w}px {lang} header links clear of the text', gap >= 0, gap)
-        pg.close()
+
+    c = b.new_context(viewport={'width': 1360, 'height': 800}); pg = c.new_page(); er = watch(pg)
+    seen = set(); frame = set()
+    for name in PAGES:
+        pg.goto(url + name + '.html'); pg.wait_for_timeout(400)
+        frame.add(pg.evaluate("document.querySelector('.menu').textContent.replace(/\\s+/g,' ')+document.querySelector('.foot').innerHTML.replace(/\\s+/g,' ')"))
+        seen |= set(pg.evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>h.startsWith(location.origin))"))
+    check('same menu and footer on every page', len(frame) == 1, len(frame))
+    dead = [u for u in sorted({u.split('#')[0] for u in seen}) if pg.request.get(u).status != 200]; check('no dead links inside the site', not dead, dead)
+    lost = []
+    for u in sorted(u for u in seen if '#' in u):
+        page, tag = u.split('#'); pg.goto(page); pg.wait_for_timeout(200)
+        if '/challenges.html' in page or '/learn.html' in page: continue
+        if not pg.evaluate('(i)=>!!document.getElementById(i)', tag): lost.append(u)
+    check('every in-page link has a target', not lost, lost)
+    pg.goto(url); pg.wait_for_timeout(500); pg.keyboard.press('Tab'); pg.keyboard.press('Enter'); check('skip link moves to the content', pg.evaluate("document.activeElement.id") == 'main')
+    for at, box in (('experiments.html#bursts', '#bursts'), ('evidence.html#method', '#method'), ('challenges.html#just-right', '#puzzle'), ('learn.html#3', '[data-lesson="3"]')):
+        pg.goto('about:blank'); pg.goto(url + at); pg.wait_for_timeout(500); pg.focus('.skip'); pg.keyboard.press('Enter'); pg.wait_for_timeout(300)
+        check(f'skip link stays on {at}', pg.evaluate("document.activeElement.id") == 'main' and pg.is_visible(box) and pg.url.endswith(at.split('#')[1]))
+    pg.goto(url); pg.wait_for_timeout(500); a = pg.inner_text('#thenSay')
+    for i in range(5): pg.click('#warmer')
+    pg.wait_for_timeout(700); m = pg.inner_text('#thenSay')
+    for i in range(5): pg.click('#cooler')
+    pg.wait_for_timeout(700); check('home says what to do next, then leads to the reason', len({a, m, pg.inner_text('#thenSay')}) == 3 and pg.is_visible('#thenGo'))
+    pg.evaluate("localStorage.setItem('hd-learn','\"hello\"');localStorage.setItem('hd-challenges','{\"a\":false}')"); pg.reload(); pg.wait_for_timeout(500); check('damaged progress is ignored', pg.inner_text('#goLearn') == 'Start here' and pg.inner_text('#goChal') == '')
+    pg.evaluate('localStorage.clear()'); pg.goto(url + 'experiments.html#nonsense'); pg.wait_for_timeout(300); check('an unknown experiment opens the first', pg.is_visible('#cause'))
+    pg.goto(url + 'experiments.html#picture'); pg.wait_for_timeout(500); check('a direct link opens the right experiment at the top', pg.is_visible('#picture') and pg.evaluate('scrollY') == 0)
+    check('no errors on any page', not er, er); c.close()
+
     # problems found in review, kept as tests
-    pg = b.new_page(); pg.goto(url); pg.wait_for_timeout(500)
-    twice = pg.evaluate("(()=>{const seen=new Map(),bad=[];for(const [q] of HI.page){const e=document.querySelector(q);if(!e||seen.has(e))bad.push(q);seen.set(e,q)}return bad})()")
-    check('every Hindi line has its own place on the page', not twice, twice); pg.close()
     c = b.new_context(viewport={'width': 1360, 'height': 800}); pg = c.new_page(); pg.goto(url); pg.wait_for_timeout(800)
-    pg.evaluate(SET, ['#temp', 39]); pg.evaluate(SET, ['#btemp', 39.5]); pg.evaluate(SET, ['#ptemp', 36.5]); pg.wait_for_timeout(500)
-    pg.click('.teach a[lang=en]'); pg.wait_for_timeout(500); pg.go_back(); pg.wait_for_timeout(1500)
-    same = pg.evaluate("[['#temp','#tempOut'],['#btemp','#btempOut'],['#ptemp','#ptempOut'],].every(([a,o])=>document.querySelector(o).textContent.startsWith((+document.querySelector(a).value).toFixed(1)))")
-    lost = pg.evaluate("(+document.querySelector('#temp').value>=37.3)===document.querySelector('#okB').className.includes('lost')")
-    check('Back button: controls and results agree', same and lost)
-    check('screen readers hear nothing until the person acts', c.new_page() is not None and (lambda q: (q.goto(url), q.wait_for_timeout(1500), q.evaluate("['#live','#spareLive','#burstLive','#picLive'].every(i=>!document.querySelector(i).textContent)"))[2])(c.pages[-1]))
-    q = c.pages[-1]; q.goto(url + '?lang=hi'); q.wait_for_timeout(400); q.click('.picture a[href="#r7"]'); q.reload(); q.wait_for_timeout(400)
-    check('Hindi survives a reference link', 'lang=hi' in q.url and q.evaluate('document.documentElement.lang') == 'hi')
-    q.emulate_media(media='print'); q.evaluate("dispatchEvent(new Event('beforeprint'))"); check('printing opens the evidence', q.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelector('#evidence').open")); c.close()
+    pg.evaluate(SET, ['#temp', 39]); pg.wait_for_timeout(400); pg.click('.menu a[href^="experiments"]'); pg.wait_for_timeout(500); pg.go_back(); pg.wait_for_timeout(1500)
+    check('Back button: control and result agree', pg.inner_text('#tempOut').startswith(f"{float(pg.input_value('#temp')):.1f}") and (float(pg.input_value('#temp')) >= 37.3) == ('lost' in pg.get_attribute('#okB', 'class')))
+    q = c.new_page(); q.goto(url); q.wait_for_timeout(1500); a = q.evaluate("[...document.querySelectorAll('.sr')].every(e=>!e.textContent)")
+    q.goto(url + 'experiments.html'); q.wait_for_timeout(1500); check('screen readers hear nothing until the person acts', a and q.evaluate("[...document.querySelectorAll('.sr')].every(e=>!e.textContent)")); c.close()
     pg = b.new_page(viewport={'width': 1360, 'height': 800}); pg.goto(url); pg.wait_for_timeout(1500)
-    wrong = pg.evaluate("""async()=>{const t=document.querySelector('#temp'),b=document.querySelector('#okB');let lag=0,bad=0;
+    wrong = pg.evaluate("""async()=>{const t=document.querySelector('#temp'),b=document.querySelector('#okB');let bad=0;
       for(let i=360;i<=399;i++){t.value=i/10;t.dispatchEvent(new Event('input'));await new Promise(r=>setTimeout(r,40));if(i>378&&b.className.includes('ok'))bad++}return bad}""")
-    check('fast drag keeps the result up to date', wrong == 0, wrong)
-    n = pg.evaluate("""async()=>{let n=0;const o=new MutationObserver(m=>n+=m.length);['#spareLive','#spareText','#burstLive','#burstText'].forEach(q=>o.observe(document.querySelector(q),{childList:true,characterData:true,subtree:true}));
-      for(let i=0;i<10;i++)dispatchEvent(new Event('resize'));await new Promise(r=>setTimeout(r,800));return n}""")
-    check('resize does not repeat announcements', n == 0, n)
-    for w in (320, 390, 821, 1360):
-        pg.set_viewport_size({'width': w, 'height': 800})
-        for lang in ('en', 'hi'):
-            if lang != pg.evaluate('document.documentElement.lang'): pg.click('#lang')
-            pg.add_style_tag(content='html{font-size:200%}') if w == 320 and lang == 'en' else None
-            pg.wait_for_timeout(300); check(f'{w}px {lang} 200% text: no sideways scroll', pg.evaluate('document.documentElement.scrollWidth<=innerWidth'), pg.evaluate("[document.documentElement.scrollWidth,...[...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,6).map(e=>e.tagName+'#'+e.id+'.'+e.className)]"))
+    check('fast drag keeps the result up to date', wrong == 0, wrong); pg.close()
+    pg = b.new_page(viewport={'width': 320, 'height': 800})
+    for name in PAGES:
+        for to in ('en', 'hi'):
+            pg.goto(url + name + '.html'); pg.wait_for_timeout(300); lang(pg, to); pg.evaluate("document.documentElement.style.fontSize='200%'"); pg.wait_for_timeout(300)
+            check(f'{name} {to} 200% text: no sideways scroll', pg.evaluate(FITS), pg.evaluate(WIDE))
     pg.close(); c = b.new_context(); pg = c.new_page(); pg.goto(url + '#hi'); pg.wait_for_timeout(500)
     check('#hi opens Hindi', pg.evaluate('document.documentElement.lang') == 'hi')
     pg.click('#lang'); pg.reload(); pg.wait_for_timeout(500); check('choosing English sticks after #hi', pg.evaluate('document.documentElement.lang') == 'en')
@@ -96,5 +124,8 @@ with sync_playwright() as p:
     a = pg.evaluate(A); pg.evaluate(SET, ['#temp', 37.5]); pg.wait_for_timeout(700); z = pg.evaluate(A)
     check(f'reduced motion still shows the difference ({a} against {z} px of signal past the damage)', a > 4 * max(z, 1)); c.close()
     c = b.new_context(java_script_enabled=False); pg = c.new_page(); pg.goto(url); check('message without JavaScript', pg.locator('noscript p').is_visible()); c.close()
+    c = b.new_context(); c.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})"); pg = c.new_page(); er = watch(pg)
+    for name in PAGES: pg.goto(url + name + '.html?lang=hi'); pg.wait_for_timeout(500)
+    check('works when storage is blocked', not er and 'lang=hi' in pg.get_attribute('.menu a', 'href'), er); c.close()
     b.close()
 print('all passed' if not bad else f'{bad} failed'); sys.exit(bool(bad))

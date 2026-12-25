@@ -1,1 +1,1 @@
-{"name":"half-a-degree","version":"1.0.0","private":true,"scripts":{"test":"node test/parity.js && node test/claims.js","start":"npx --yes serve ."}}
+{"name":"half-a-degree","version":"1.0.0","private":true,"scripts":{"test":"node test/parity.js && node test/claims.js && node test/ink.js && node test/challenges.js","start":"npx --yes serve ."}}

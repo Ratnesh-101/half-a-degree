@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evidence: Half a degree</title>
+<meta name="description" content="How sure we are, what this model leaves out, an explorer for the data behind the claims, and the sources.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Evidence: Half a degree">
+<meta property="og:description" content="How sure we are, what this model leaves out, an explorer for the data behind the claims, and the sources.">
+<meta property="og:image" content="https://half-a-degree.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11243d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311243d'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffbf1f'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="evidence.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to the content</a>
+<header class="bar">
+  <a class="brand" href="index.html"><i aria-hidden="true"></i><span data-t="brand">Half a degree</span></a>
+  <nav class="menu" aria-label="Main menu" data-ta="menu">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg><span data-t="navHome">Home</span></a>
+    <a href="learn.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.500 6 4.500 3 5.500v13c3-1 6.500-1 9 1 2.500-2 6-2 9-1v-13c-3-1-6.500-1-9 1zm0 0v13"/></svg><span data-t="navLearn">Learn</span></a>
+    <a href="experiments.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l3-8 4 14 3-6h4"/></svg><span data-t="navExp">Experiments</span></a>
+    <a href="lab.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3M19 12h3M8.500 12h7"/><rect x="5" y="7" width="3.500" height="10"/><rect x="15.500" y="7" width="3.500" height="10"/></svg><span data-t="navLab">Nerve lab</span></a>
+    <a href="challenges.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8"/></svg><span data-t="navChal">Challenges</span></a>
+    <a href="evidence.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16l4-5 3 2.500L20 7"/></svg><span data-t="navEv">Evidence</span></a>
+    <a href="classroom.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20l4-4 4 4"/></svg><span data-t="navCls">Classroom</span></a>
+  </nav>
+  <div class="tools"><button type="button" id="lang" lang="hi">हिन्दी</button></div>
+</header>
+<main id="main" tabindex="-1">
+<section class="room">
+  <h1 data-t="h1">Evidence</h1>
+  <nav class="tabs" aria-label="Choose a part of the evidence" data-ta="tabs">
+    <a href="#sure" data-t="t1">How sure are we?</a>
+    <a href="#explore" data-t="t2">Explore the data</a>
+    <a href="#method" data-t="t3">Method and sources</a>
+  </nav>
+</section>
+
+<section id="sure">
+  <h2 data-t="sureH">How sure are we?</h2>
+  <dl class="gist">
+    <div><dt data-t="g1t">Most solid</dt><dd data-t="g1d">One gate, within this model. Holding it saved the signal in all 30 versions, and warming it alone lost the signal in all 30. All of them share one basic model, so their agreement is not independent proof.</dd></div>
+    <div><dt data-t="g2t">Least certain</dt><dd data-t="g2d">The exact figures. In the thicker of our two fibres, one damaged segment fails at about <span data-c="crit1"></span> of normal insulation. In the thinner one it is about 0.4%. The published figure is 2.7%.</dd></div>
+    <div><dt data-t="g3t">Left out</dt><dd data-t="g3d">The person. This is one fibre from a motor nerve model, not a brain with MS.</dd></div>
+  </dl>
+  <h3 data-t="cmpH">Compared with published work</h3>
+  <table role="table" id="compare">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" data-t="th1">Published finding</th><th role="columnheader" scope="col" data-t="th2">What this model does</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><td role="cell" data-t="c1a">Warming by 0.5 °C can reversibly block a damaged fibre <a href="#r1">[1]</a></td><td role="cell" data-t="c1b">Some fibres pass at 37.0 °C and fail at 37.5 °C, but only within a narrow range of damage. A narrow range like this is expected in any model where the failure point shifts smoothly, so it is not proof on its own.</td></tr>
+      <tr role="row"><td role="cell" data-t="c2a">One damaged segment still conducts until its myelin is below 2.7% of normal <a href="#r2">[2]</a></td><td role="cell" data-t="c2b">Same pattern, but about <span data-c="crit1"></span> at 37 °C in the 10 µm fibre. That is a third of their figure.</td></tr>
+      <tr role="row"><td role="cell" data-t="c3a">Two damaged segments do more harm than the two added together, side by side or with a healthy one between <a href="#r2">[2]</a></td><td role="cell" data-t="c3b">Yes for delay. With 3% of the insulation left, two side by side delay the signal 2.3 times as much as one does, and 2.2 times with a healthy segment between. For heat, spacing matters more: the spaced pair lasted 4.5 to 6.7 °C longer in ten versions.</td></tr>
+      <tr role="row"><td role="cell" data-t="c4a">Healthy nerves carry signals about 5% faster per degree between 29 and 38 °C <a href="#r6">[6]</a></td><td role="cell" data-t="c4b">Right direction, but smaller: about 4% per degree.</td></tr>
+      <tr role="row"><td role="cell" data-t="c5a">The failure temperature changes steeply with damage <a href="#r3">[3]</a></td><td role="cell" data-t="c5b">Yes. See <a href="experiments.html#insulation">the chart</a>.</td></tr>
+    </tbody>
+  </table>
+  <div class="cols">
+    <div><h3 data-t="testH">What we tested</h3>
+      <p data-t="prior">The idea is not new. A 2016 review describes faster shutting of sodium channels and faster opening of potassium channels as a likely cause <a href="#r7">[7]</a>. What we add is a test of each gate on its own, in both directions, across 30 versions of one model.</p>
+      <p data-t="test1">The gate experiment gave the same answer in all 30 versions we ran: two fibre sizes, one to three damaged segments, and five sets of assumptions. Only holding the gate that shuts sodium channels rescued the signal, at every whole degree from 38 to 44 °C. It also held in one fibre when we changed how strongly temperature speeds up the sodium gates, in eight other combinations. The exact insulation figures shift a lot between versions. The direction does not.</p>
+      <p data-t="test3">We also ran the reverse test: warm one kind of gate and keep the other two at their 37 °C speed. Warming only the shutting gate lost the signal at every whole degree from 38 to 44 °C, in all 30 versions. Warming only the opening gate never lost it. Warming only the potassium gate lost it in 7 versions, from 39 °C. In 6 of those, parts of the fibre without gates also warm, and that was enough on its own.</p>
+      <p data-t="test2">For bursts we took fibres whose single signals fail at 39 °C and sent them ten signals, 100 or 200 a second. In 24 versions, fewer arrived at 38.5 °C than at 37 °C every time. Part of that drop is built in, because 38.5 °C is close to where we set the limit. In the same 24, resetting the shutting gate let more through in all 48 runs, and all ten in 44. We left out the other six versions, which assume extra sodium channels, because there one stimulus could set off several signals. An earlier model also found that damaged fibres fail at lower signal rates <a href="#r3">[3]</a>.</p>
+      <p data-t="toData"><a href="#explore">Check these results yourself</a></p>
+    </div>
+    <div><h3 id="limits" data-t="limH">What this does not show</h3>
+      <ul>
+        <li data-t="lim1">The model was built for motor nerves in the body. MS damages the brain, spinal cord and optic nerves, whose fibres differ.</li>
+        <li data-t="lim2">Only a narrow range of damage flips between 36 and 40 °C, so this alone does not explain how many people feel the heat, or how strongly.</li>
+        <li data-t="lim3">It leaves out inflammation, the changes in channels that follow damage, and the fast potassium channels that damage can expose. It also leaves out the nerve fibres that MS destroys, which cooling could not bring back.</li>
+        <li data-t="lim5">It treats insulation as a smooth quantity. The lowest values here are less than one real layer of myelin, so read them as a scale of damage, not as anatomy.</li>
+        <li data-t="lim4">Other causes have been proposed. One is that warming shifts the resting voltage of the fibre <a href="#r4">[4]</a>. When we added a downward shift of 1 to 3 mV per degree, two test fibres with one damaged segment failed 0.5 to 0.9 °C sooner, so it would add to this effect.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 data-t="heatH">If heat affects you</h3>
+  <p data-t="heatP">This page explains a mechanism and cannot tell you what is causing your symptoms. The MS Trust has <a href="https://mstrust.org.uk/node/870">a guide to heat sensitivity</a>. Contact your doctor or MS team if symptoms are new or much worse, last longer than usual, do not ease after cooling, or come with a fever or signs of infection.</p>
+</section>
+
+<section id="explore">
+  <h2 data-t="expH">Explore the data</h2>
+  <p data-t="expP">These are the results behind the claims on this site, calculated in advance. The charts read the same files that you can download. Change the settings and check the claims for yourself.</p>
+  <ul class="jump"><li><a href="#gates" data-t="j1">Is it the same gate every time?</a></li><li><a href="#burstdata" data-t="j2">How many of ten signals arrive?</a></li><li><a href="#spacing" data-t="j3">Is damage worse side by side?</a></li></ul>
+  <noscript><p>The charts need JavaScript. You can still download the data files.</p></noscript>
+
+  <article class="probe" id="gates" aria-labelledby="gatesH">
+    <h3 id="gatesH" data-t="gH">Is it the same gate every time?</h3>
+    <p data-t="gP">This chart shows which versions of the damaged fibre get a signal through as they warm, with one kind of gate held at its 37&nbsp;°C speed. Every version starts with damage that only just lets a signal through at 37&nbsp;°C.</p>
+    <div class="status"></div>
+    <div class="live" hidden>
+      <div class="filters">
+        <fieldset class="pick words" id="gHold"><legend data-t="gHold">Hold at 37 °C speed</legend>
+          <label><input type="radio" name="gate" value="none"><span data-t="h0">Nothing</span></label>
+          <label><input type="radio" name="gate" value="open"><span data-t="hm">Opening gate</span></label>
+          <label><input type="radio" name="gate" value="shut" checked><span data-t="hh">Shutting gate</span></label>
+          <label><input type="radio" name="gate" value="potassium"><span data-t="hk">Potassium gate</span></label>
+        </fieldset>
+        <details class="more" id="gMore"><summary data-t="more">Choose which versions to include</summary><div class="filters">
+        <fieldset class="pick words" id="gSize"><legend data-t="size">Fibre thickness</legend>
+          <label><input type="radio" name="gsize" value="" checked><span data-t="both">Both</span></label>
+          <label><input type="radio" name="gsize" value="10"><span>10 µm</span></label>
+          <label><input type="radio" name="gsize" value="5.7"><span>5.7 µm</span></label>
+        </fieldset>
+        <fieldset class="pick words" id="gSegs"><legend data-t="segs">Damaged segments</legend>
+          <label><input type="radio" name="gsegs" value="" checked><span data-t="any">Any</span></label>
+          <label><input type="radio" name="gsegs" value="1"><span>1</span></label>
+          <label><input type="radio" name="gsegs" value="2"><span>2</span></label>
+          <label><input type="radio" name="gsegs" value="3"><span>3</span></label>
+        </fieldset>
+        <div class="choose"><label for="gSet" data-t="set">Set of assumptions</label>
+          <select id="gSet"><option value=""></option><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option></select>
+        </div>
+        </div></details>
+      </div>
+      <p class="answer" id="gText"></p>
+      <p class="sr" id="gLive" aria-live="polite"></p>
+      <table class="counts" id="gCounts"></table>
+      <details id="gEvery"><summary data-t="gAll">Every version of this test, square by square</summary>
+      <p data-t="gKey">✓ means the signal gets through and ✕ means it is lost. Press any square to see what it is.</p>
+      <div class="versions" id="gGrid"></div>
+      </details>
+      <h4 data-t="revH">The reverse: warm only one gate</h4>
+      <p data-t="revP">The other two gates keep their 37 °C speed. In 6 versions, parts of the fibre without gates also warm. That alone stops the signal from 39 °C, even with no gate warmed.</p>
+      <table class="counts" id="gReverse"></table>
+      <p class="sr" id="gCell" aria-live="polite"></p>
+      <details><summary data-t="setsH">What are the five sets of assumptions?</summary>
+        <dl class="sets" id="gSets"></dl>
+      </details>
+    </div>
+    <p class="get"><a href="data/gate-variants.csv" download data-t="gGet">Download the gate data (CSV)</a> <a href="data/gate-only.csv" download data-t="gGet2">The reverse test (CSV)</a></p>
+  </article>
+
+  <article class="probe" id="burstdata" aria-labelledby="burstH">
+    <h3 id="burstH" data-t="bH">How many of ten signals arrive?</h3>
+    <p data-t="bP">This chart shows how many signals out of ten arrive as the fibre warms, at five rates. Taller means more arrive.</p>
+    <div class="status"></div>
+    <div class="live" hidden>
+      <div class="filters">
+        <fieldset class="pick words" id="bFibre"><legend data-t="fibre">Fibre</legend>
+          <label><input type="radio" name="bfibre" value="bad" checked><span data-t="bad">Damaged</span></label>
+          <label><input type="radio" name="bfibre" value="good"><span data-t="good">Healthy</span></label>
+        </fieldset>
+        <fieldset class="pick words" id="bReset"><legend data-t="reset">Reset before each signal</legend>
+          <label><input type="radio" name="breset" value="" checked><span data-t="h0">Nothing</span></label>
+          <label><input type="radio" name="breset" value="h"><span data-t="hh">Shutting gate</span></label>
+          <label><input type="radio" name="breset" value="k"><span data-t="hk">Potassium gate</span></label>
+        </fieldset>
+      </div>
+      <p class="answer" id="bText"></p>
+      <p class="sr" id="bLive" aria-live="polite"></p>
+      <div class="strips" id="bStrips"></div>
+      <p id="bNote"></p>
+      <details><summary data-t="table">Show the numbers as a table</summary><table class="counts" id="bTable"></table></details>
+    </div>
+    <p class="get"><a href="data/burst.csv" download data-t="bGet1">Download the damaged fibre data (CSV)</a> <a href="data/burst-healthy.csv" download data-t="bGet2">Healthy fibre (CSV)</a> <a href="data/burst-reset.csv" download data-t="bGet3">Damaged fibre with a gate reset (CSV)</a> <a href="data/burst-reset-healthy.csv" download data-t="bGet4">Healthy fibre with a gate reset (CSV)</a></p>
+  </article>
+
+  <article class="probe" id="spacing" aria-labelledby="spaceH">
+    <h3 id="spaceH" data-t="sH">Is damage worse side by side?</h3>
+    <p data-t="sP">This chart shows how warm a fibre can get before its signal fails, when the same two damaged segments sit side by side or apart. In each version, the insulation was set so that the side by side fibre fails at 37.5&nbsp;°C.</p>
+    <div class="status"></div>
+    <div class="live" hidden>
+      <div class="filters">
+        <fieldset class="pick words" id="sGap"><legend data-t="sGap">Compare side by side with</legend>
+          <label><input type="radio" name="sgap" value="1" checked><span data-t="one">One healthy segment between</span></label>
+          <label><input type="radio" name="sgap" value="2"><span data-t="two">Two healthy segments between</span></label>
+        </fieldset>
+        <fieldset class="pick words" id="sSize"><legend data-t="size">Fibre thickness</legend>
+          <label><input type="radio" name="ssize" value="" checked><span data-t="both">Both</span></label>
+          <label><input type="radio" name="ssize" value="10"><span>10 µm</span></label>
+          <label><input type="radio" name="ssize" value="5.7"><span>5.7 µm</span></label>
+        </fieldset>
+      </div>
+      <p class="answer" id="sText"></p>
+      <p class="sr" id="sLive" aria-live="polite"></p>
+      <div class="key" id="sKey"></div>
+      <div class="tracks" id="sTracks" aria-hidden="true"></div>
+      <details><summary data-t="table">Show the numbers as a table</summary><table class="counts" id="sTable"></table></details>
+      <p data-t="sEnd">This is a result about one model fibre, not about where damage matters most in a person.</p>
+    </div>
+    <p class="get"><a href="data/spacing.csv" download data-t="sGet">Download the spacing data (CSV)</a></p>
+  </article>
+</section>
+
+<section id="method">
+  <h2 data-t="metH">Method and sources</h2>
+  <div class="cols">
+    <div><h3 data-t="howH">How the signals are calculated</h3>
+      <p data-t="met1">The signals are calculated in your browser with the double-cable nerve model of McIntyre, Richardson and Grill <a href="#r5">[5]</a>, rewritten in JavaScript and checked against a C version of the same model in 214 cases. That checks the code, not the biology. The code, tests and data are <span id="repo"><a href="https://github.com/Ratnesh-101/half-a-degree">in the project repository</a></span>, and the <a href="report.pdf" download>research report</a> gives the full method and results.</p>
+      <p data-t="met3">Burst results were calculated in advance.</p>
+      <p><a class="plain solid paper" href="report.pdf" download data-t="report">Download the research report (PDF)</a></p>
+    </div>
+    <div><h3 data-t="aiH">AI tools</h3>
+      <p data-t="met2">AI tools (Claude) helped with the idea, code, tests, analysis, text and Hindi translation. Adaption (model glm-5.2) wrote one test file, a Gemini model through Antigravity reviewed it, and Antigravity drafted a README edit and checked the video script and screenshots. ASI:One reviewed numbers and accessibility.</p>
+    </div>
+  </div>
+  <h3 data-t="refH">References</h3>
+  <ol class="refs" lang="en">
+    <li id="r1">Rasminsky M. <a href="https://scilit.com/publications/0e23bd8f939b9551b478e10ad5e88a8e">The effects of temperature on conduction in demyelinated single nerve fibers</a>. <i>Archives of Neurology</i>, 1973; 28: 287–292.</li>
+    <li id="r2">Koles ZJ, Rasminsky M. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1331199">A computer simulation of conduction in demyelinated nerve fibres</a>. <i>Journal of Physiology</i>, 1972; 227: 351–364.</li>
+    <li id="r3">Schauf CL, Davis FA. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC494594">Impulse conduction in multiple sclerosis: a theoretical basis for modification by temperature and pharmacological agents</a>. <i>Journal of Neurology, Neurosurgery, and Psychiatry</i>, 1974; 37: 152–161.</li>
+    <li id="r4">Austerschmidt LJ, Khan A, Plant DO, et al. <a href="https://doi.org/10.1038/s41598-020-69728-y">The effects of temperature on the biophysical properties of optic nerve F-fibres</a>. <i>Scientific Reports</i>, 2020; 10: 12755.</li>
+    <li id="r5">McIntyre CC, Richardson AG, Grill WM. <a href="https://doi.org/10.1152/jn.00353.2001">Modeling the excitability of mammalian nerve fibers: influence of afterpotentials on the recovery cycle</a>. <i>Journal of Neurophysiology</i>, 2002; 87: 995–1006.</li>
+    <li id="r6">Krustev S, Daskalova M, Stephanova D. <a href="https://core.ac.uk/download/389003788.pdf">Temperature effects on simulated human internodal action potentials and their defining current kinetics</a>. <i>Scripta Scientifica Medica</i>, 2013; 45(4): 36–40. Reports the 5% figure from earlier measurements.</li>
+    <li id="r7">Opara JA, Brola W, Wylegala AA, Wylegala E. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5152601">Uhthoff's phenomenon 125 years later: what do we know today?</a> <i>Journal of Medicine and Life</i>, 2016; 9(1): 101–105.</li>
+  </ol>
+</section>
+</main>
+<footer class="foot">
+  <p data-t="footNote">A model of one nerve fibre, not medical advice. If heat affects you, read <a href="https://mstrust.org.uk/node/870">the MS Trust guide</a> or ask your doctor or MS team.</p>
+  <ul>
+    <li><a href="evidence.html" data-t="navEv">Evidence</a></li>
+    <li><a href="classroom.html" data-t="navCls">Classroom</a></li>
+    <li><a href="report.pdf" download data-t="footReport">Research report (PDF)</a></li>
+    <li><a href="https://github.com/Ratnesh-101/half-a-degree" data-t="footCode">Code and data</a></li>
+  </ul>
+</footer>
+<script src="js/engine.js"></script>
+<script src="data/curves.js"></script>
+<script src="js/hi.js"></script>
+<script src="js/core.js"></script>
+<script src="js/evidence.js"></script>
+</body>
+</html>

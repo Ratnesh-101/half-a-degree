@@ -1,0 +1,87 @@
+.room .top { display: grid; grid-template-columns: max-content minmax(0, 34rem); gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: end; justify-content: space-between; }
+.top .lead { margin: 0; }
+.track { list-style: none; display: flex; max-width: none; margin: 1.6rem 0 0; padding: 0; }
+.track li { flex: 1 1 0; min-width: 0; margin: 0; padding: 0 2px; background: linear-gradient(#b2c7d4, #b2c7d4) center / 100% 12px no-repeat; }
+.track a { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 3.4rem; color: var(--ink); background: #fff; font-weight: 720; line-height: 1; text-decoration: none; border: 2px dashed var(--lesion); border-inline: 0; }
+.track i { font-style: normal; }
+.track a.done { background: var(--myelin); color: #fff; border: 2px solid var(--myelin); border-inline: 0; }
+.track a[aria-current] { background: var(--signal); color: var(--ink); border: 2px solid var(--ink); }
+.track a:hover { outline: 2px solid var(--ink); outline-offset: 2px; }
+.track a:focus-visible, .list a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.tally-text { margin: .7rem 0 1.4rem; font-weight: 650; }
+
+.puzzle { background: var(--field); transition: background-color .3s; padding-block: clamp(1.6rem, 3.5vw, 2.6rem) clamp(2.2rem, 5vw, 3.6rem); }
+.puzzle[id] { scroll-margin-top: 0; }
+.task { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: .8rem clamp(1.5rem, 4vw, 4rem); align-items: end; }
+.task p { margin: 0; font-size: 1.25rem; line-height: 1.4; }
+#name:focus { outline: none; }
+.puzzle .fibres { margin-top: 1.4rem; gap: 1rem; }
+.nerve { position: relative; container-type: inline-size; padding-bottom: 3.6rem; }
+.puzzle .fibres canvas { height: 160px; }
+.nerve { --body: 66px; }
+.fibres figure:has(+ figure:not([hidden])) .nerve, .fibres figure + figure .nerve { padding-bottom: 3.1rem; }
+.cells > * { position: absolute; bottom: 0; padding: 0; display: flex; flex-direction: column; justify-content: end; align-items: center; color: var(--ink); font-family: inherit; font-size: min(.95rem, 4cqw); line-height: 1.2; }
+.cells.wide > * { font-size: min(1.05rem, 2.7cqw); }
+.cells > * > * { display: block; min-height: 1.2em; font-weight: 720; }
+.cells > * > span { font-weight: 500; }
+.cells > * { padding-bottom: .4rem; }
+.cells button { border: 2px solid var(--ink); background: linear-gradient(transparent calc(var(--body) - 4px), #fff calc(var(--body) - 4px)); cursor: pointer; }
+.cells button:hover { background: linear-gradient(transparent calc(var(--body) - 4px), var(--signal) calc(var(--body) - 4px)); }
+.cells button[aria-pressed=true] { color: #fff; background: linear-gradient(transparent calc(var(--body) - 4px), var(--ink) calc(var(--body) - 4px)); }
+.cells button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; z-index: 1; }
+
+.count { font-weight: 720; font-size: 1.25rem; margin: 1rem 0 0; }
+.puzzle .how { margin-top: .2rem; }
+.two label { width: auto; min-width: 7rem; padding: 0; font-size: 1.1rem; }
+.two label span { padding: 0 1rem; }
+.pick.two { margin-top: 1rem; }
+.choice { margin-top: 1rem; max-width: 40rem; }
+.choice label { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: .8rem; align-items: center; min-height: 3.2rem; padding: .3rem 0; border-top: 1px solid var(--ink); line-height: 1.25; cursor: pointer; }
+.choice legend { margin-bottom: .4rem; }
+.give { display: flex; flex-wrap: wrap; max-width: 24rem; gap: .2rem .6rem; align-items: center; min-height: 3.4rem; font-weight: 650; }
+.give > span { flex: 1 1 5rem; }
+.give output { min-width: 3.4rem; text-align: center; font-weight: 720; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.give button { width: 48px; height: 48px; border: 2px solid var(--ink); background: none; color: var(--ink); font: 650 1.6rem/1 "Atkinson Next", "Devanagari", sans-serif; cursor: pointer; }
+.give button:hover { background: var(--ink); color: #fff; }
+.give button[aria-disabled=true] { border-style: dashed; background: none; color: var(--ink); cursor: default; }
+.row-buttons { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+.row-buttons .plain, a.plain { padding-block: .8rem; line-height: 1.2; }
+.solid:hover { background: var(--myelin); }
+.plain[aria-disabled=true] { opacity: .55; cursor: progress; }
+.puzzle a.plain:not([hidden]) { display: inline-flex; align-items: center; text-decoration: none; }
+.hint-text { border-left: 6px solid var(--signal); background: #fff; padding: .8rem 1rem; }
+.desk { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 0 clamp(1.5rem, 4vw, 4rem); align-items: start; }
+#after { padding-top: 1rem; }
+#after .answer { font-size: clamp(1.4rem, 2.2vw, 1.8rem); margin: 0; min-height: 0; }
+#after .answer:empty { display: none; }
+#shows { border-left: 6px solid var(--myelin); padding-left: 1rem; }
+#best { font-weight: 650; }
+.next { margin-top: 1.4rem; }
+.puzzle [hidden], .everything [hidden] { display: none; }
+
+.everything { padding-block: clamp(2.4rem, 6vw, 4.5rem); }
+.list { list-style: none; max-width: none; margin: 1.4rem 0; padding: 0; columns: 2; column-gap: clamp(1.5rem, 5vw, 5rem); }
+.list li { margin: 0; break-inside: avoid; }
+.list a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; min-height: 3.4rem; padding: .4rem 0; border-top: 2px solid var(--ink); color: var(--ink); text-decoration: none; }
+.list strong { font-size: 1.15rem; }
+.list a:hover strong, .list a[aria-current] strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .25em; }
+#sureQ { font-weight: 650; }
+
+html:lang(hi) .cells > *, html:lang(hi) .track a { line-height: 1.2; }
+@media (max-width: 51.25em) {
+  .room .top, .task, .desk { grid-template-columns: minmax(0, 1fr); }
+  .top .lead { font-size: 1.1rem; }
+  .track a { flex-direction: column; gap: .2rem; min-height: 3.6rem; }
+  .list { columns: 1; }
+}
+@media (max-width: 37.5em) {
+  .fibres figure:has(+ figure:not([hidden])) canvas, .fibres figure + figure canvas { height: 118px !important; }
+}
+@media (forced-colors: active) {
+  .track a, .cells button { forced-color-adjust: none; }
+  .track a:focus-visible, .cells button:focus-visible { outline-color: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) { .puzzle { transition: none; } }
+.puzzle.won { background: #d8e8f1; }
+#won { font-weight: 760; font-size: 1.25rem; margin: 0 0 .4rem; padding: .3rem .8rem; background: var(--myelin); color: #fff; width: max-content; }
+#over h3 { margin-top: 1.4rem; }

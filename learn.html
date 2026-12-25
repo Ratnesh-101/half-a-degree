@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn: Half a degree</title>
+<meta name="description" content="Six short lessons: what a nerve signal is, what insulation does, why warmth can stop a damaged fibre, and what this model cannot tell you.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Learn: Half a degree">
+<meta property="og:description" content="Six short lessons: what a nerve signal is, what insulation does, why warmth can stop a damaged fibre, and what this model cannot tell you.">
+<meta property="og:image" content="https://half-a-degree.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11243d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311243d'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffbf1f'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="learn.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to the content</a>
+<header class="bar">
+  <a class="brand" href="index.html"><i aria-hidden="true"></i><span data-t="brand">Half a degree</span></a>
+  <nav class="menu" aria-label="Main menu" data-ta="menu">
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg><span data-t="navHome">Home</span></a>
+    <a href="learn.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.500 6 4.500 3 5.500v13c3-1 6.500-1 9 1 2.500-2 6-2 9-1v-13c-3-1-6.500-1-9 1zm0 0v13"/></svg><span data-t="navLearn">Learn</span></a>
+    <a href="experiments.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l3-8 4 14 3-6h4"/></svg><span data-t="navExp">Experiments</span></a>
+    <a href="lab.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3M19 12h3M8.500 12h7"/><rect x="5" y="7" width="3.500" height="10"/><rect x="15.500" y="7" width="3.500" height="10"/></svg><span data-t="navLab">Nerve lab</span></a>
+    <a href="challenges.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8"/></svg><span data-t="navChal">Challenges</span></a>
+    <a href="evidence.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16l4-5 3 2.500L20 7"/></svg><span data-t="navEv">Evidence</span></a>
+    <a href="classroom.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20l4-4 4 4"/></svg><span data-t="navCls">Classroom</span></a>
+  </nav>
+  <div class="tools"><button type="button" id="lang" lang="hi">हिन्दी</button></div>
+</header>
+<main id="main" tabindex="-1">
+<section class="room course-top">
+  <h1 data-t="h1">Learn</h1>
+  <p class="lead" data-t="lead">Six short lessons on how a nerve works and what heat can do to a damaged one. You need no background.</p>
+  <noscript><p>The live drawings and questions need JavaScript. The text of the lessons is below.</p></noscript>
+  <nav class="course" id="course" aria-label="Lessons" data-ta="course">
+    <ol>
+      <li><a href="#1"><i aria-hidden="true"></i><b>1</b><span data-t="s1">A signal</span><em></em></a></li>
+      <li><a href="#2"><i aria-hidden="true"></i><b>2</b><span data-t="s2">Insulation</span><em></em></a></li>
+      <li><a href="#3"><i aria-hidden="true"></i><b>3</b><span data-t="s3">Damage</span><em></em></a></li>
+      <li><a href="#4"><i aria-hidden="true"></i><b>4</b><span data-t="s4">Warmth</span><em></em></a></li>
+      <li><a href="#5"><i aria-hidden="true"></i><b>5</b><span data-t="s5">Many at once</span><em></em></a></li>
+      <li><a href="#6"><i aria-hidden="true"></i><b>6</b><span data-t="s6">Limits</span><em></em></a></li>
+    </ol>
+  </nav>
+  <p class="where" id="where"></p>
+</section>
+
+<section class="lesson" data-lesson="1">
+  <h2 data-t="h_1">What a nerve signal is</h2>
+  <p class="do" data-t="do1">This is a short stretch of one nerve fibre. Press the fibre to start a signal. Then follow it from gap to gap.</p>
+  <div class="sim">
+    <button type="button" class="press" id="press" aria-label="Start a signal in the fibre" data-ta="press"><canvas id="cv1" aria-hidden="true"></canvas></button>
+    <div class="nos" id="nos1" aria-hidden="true"></div>
+    <p class="key" data-t="key1">Blue is insulation. The numbers mark the gaps between blue segments. Yellow is the signal, and it travels to the right. It is slowed down so you can follow it.</p>
+    <p class="answer" id="say1"></p><p class="sr" id="live1" aria-live="polite"></p>
+    <div class="row-buttons"><button type="button" class="plain solid" id="step"></button><button type="button" class="plain" id="flow" data-t="flow">Let it run</button></div>
+  </div>
+  <div class="after">
+    <div>
+      <h3 data-t="saw">What you saw</h3>
+      <p data-t="a1">A nerve fibre is a long, thin thread that carries messages. Its signal is a quick electrical change that travels along the thread.</p>
+      <p data-t="b1">At each gap there are tiny pores called channels. When the signal arrives, they open and sodium rushes in. Sodium carries electric charge, so the voltage jumps. That is the yellow peak.</p>
+      <p data-t="c1">Each gap makes the peak again. That is why it does not fade on the way.</p>
+      <p data-t="d1">A millisecond is a thousandth of a second. The signal crosses this stretch in well under one.</p>
+    </div>
+    <div class="quiz"></div>
+  </div>
+</section>
+
+<section class="lesson" data-lesson="2">
+  <h2 data-t="h_2">What insulation does</h2>
+  <p class="do" data-t="do2">Drag the slider to move through time. A ring shows sodium rushing in, and a bigger ring means a stronger surge. Stop when the surge is strongest at the gap marked in black.</p>
+  <div class="sim">
+    <canvas id="cv2" role="img" aria-label="A signal in a healthy fibre at the time you chose, with rings where sodium rushes in" data-ta="cv2"></canvas>
+    <div class="nos" id="nos2" aria-hidden="true"></div>
+    <div class="ins">
+      <label for="time" data-t="time">Time since the start</label><output id="timeOut" for="time" aria-live="off"></output>
+      <input type="range" id="time" min="0.18" max="0.5" step="0.005" value="0.2">
+    </div>
+    <p class="answer" id="say2"></p><p class="sr" id="live2" aria-live="polite"></p>
+  </div>
+  <div class="after">
+    <div>
+      <h3 data-t="saw">What you saw</h3>
+      <p data-t="a2">The rings only appear at the gaps. There are none under the blue insulation.</p>
+      <p data-t="b2">Insulation is a fatty wrapping around the fibre. In a nerve it is called myelin. It keeps charge from leaking out, so the surge at one gap can quickly charge the next.</p>
+      <p data-t="c2">So the signal is made again only at the gaps. People say that it hops. The hops overlap: while one gap is at its strongest, its neighbours are busy too.</p>
+    </div>
+    <div class="quiz"></div>
+  </div>
+</section>
+
+<section class="lesson" data-lesson="3">
+  <h2 data-t="h_3">When insulation is lost</h2>
+  <p class="do" data-t="do3">Two segments of this fibre are about to lose insulation. How many times can you strip away half before the signal stops? Make a guess, then press.</p>
+  <div class="sim">
+    <canvas id="cv3" role="img" aria-label="A signal in a fibre with two segments losing insulation" data-ta="cv3"></canvas>
+    <p class="key" data-t="key3">Dashed purple marks the two damaged segments. The grey trail shows how far the signal got.</p>
+    <p class="answer" id="say3"></p><p class="sr" id="live3" aria-live="polite"></p>
+    <div class="row-buttons"><button type="button" class="plain solid" id="peel" data-t="peel">Strip away half</button><button type="button" class="plain" id="again3" data-t="again">Send it again</button><button type="button" class="plain" id="mend" data-t="mend">Put it all back</button></div>
+    <h3 id="logH" data-t="logH">Insulation left, and what happened</h3>
+    <ol class="log" id="log" aria-labelledby="logH"></ol>
+  </div>
+  <div class="after">
+    <div>
+      <h3 data-t="saw">What you saw</h3>
+      <p data-t="a3">A damaged segment leaks charge, and it takes more charge to fill. So the next gap fills slowly and the signal runs late.</p>
+      <p data-t="b3">For a long time, late is all it is. Then one more loss is too much. Too little charge crosses the damaged stretch, so the gaps beyond it never fire, and the signal ends there.</p>
+      <p data-t="c3">In multiple sclerosis (MS) the immune system strips this insulation from nerve fibres in the brain, the spinal cord and the optic nerves.</p>
+      <p data-t="d3">These numbers belong to this model. A real fibre may fail at a different point.</p>
+    </div>
+    <div class="quiz"></div>
+  </div>
+</section>
+
+<section class="lesson" data-lesson="4">
+  <h2 data-t="h_4">Why warmth can stop a signal</h2>
+  <p class="do" data-t="do4">This fibre has two damaged segments with about 2% of their insulation left. It still works at 37&nbsp;°C. Warm it one small step at a time until the signal stops. Then cool it.</p>
+  <div class="sim" id="warmth">
+    <canvas id="cv4" role="img" aria-label="A signal in the damaged fibre at the temperature you chose" data-ta="cv4"></canvas>
+    <div class="therm"><output id="deg" aria-live="off"></output><div class="row-buttons"><button type="button" class="plain" id="cool" data-t="cool">Cool by 0.1&nbsp;°C</button><button type="button" class="plain solid" id="warm" data-t="warm">Warm by 0.1&nbsp;°C</button></div></div>
+    <p class="answer" id="say4"></p><p class="sr" id="live4" aria-live="polite"></p>
+    <p class="key" data-t="key4">We chose this fibre because it sits right at the edge. Most fibres, healthy or damaged, would not flip over such a small change.</p>
+  </div>
+  <div class="inside">
+    <figure><svg id="pore" viewBox="0 0 360 300" role="img" aria-label=""></svg></figure>
+    <div>
+      <h3 data-t="inH">Look inside a gap</h3>
+      <p data-t="in1">A sodium channel has two gates. One opens it. The other shuts it. Move the slider to see them take turns.</p>
+      <div class="ins">
+        <label for="phase" data-t="phase">Moment</label><output id="phaseOut" for="phase" aria-live="off"></output>
+        <input type="range" id="phase" min="0" max="3" step="1" value="0">
+      </div>
+      <p class="moment" id="sayP"></p><p class="sr" id="liveP" aria-live="polite"></p>
+      <p class="key" data-t="inKey">This is a drawing, not the simulation. A real channel is a single large molecule that changes shape, and its gates are not placed exactly like this.</p>
+    </div>
+  </div>
+  <div class="hold">
+    <h3 data-t="holdH">Test the idea</h3>
+    <p data-t="hold1">Warming speeds up all the gates. Is the shutting gate to blame? Here is the same fibre at 38&nbsp;°C. Hold only that gate at its 37&nbsp;°C speed. Only a model can do this.</p>
+    <canvas id="cv5" role="img" aria-label="A signal in the damaged fibre at 38 degrees" data-ta="cv5"></canvas>
+    <p class="answer" id="say5"></p><p class="sr" id="live5" aria-live="polite"></p>
+    <div class="row-buttons"><button type="button" class="plain" id="hold" aria-pressed="false"><i aria-hidden="true"></i><span data-t="holdB">Hold the shutting gate at its 37&nbsp;°C speed</span></button></div>
+  </div>
+  <div class="after">
+    <div>
+      <h3 data-t="saw">What you saw</h3>
+      <p data-t="a4">In the warm, the shutting gate shuts sooner. The surge ends early and carries less charge. A healthy fibre can manage with less. A damaged stretch needs nearly all of the surge, so the gaps beyond it never fire.</p>
+      <p data-t="b4">Cool the fibre and the gate slows down again. The signal comes back. Nothing new was broken.</p>
+      <p data-t="c4">Many people with MS find that heat makes their symptoms worse for a while. This is called Uhthoff's phenomenon. What you saw may be one reason for it.</p>
+    </div>
+    <div class="quiz"></div>
+  </div>
+</section>
+
+<section class="lesson" data-lesson="5">
+  <h2 data-t="h_5">Many signals, many fibres</h2>
+  <p class="do" data-t="do5">Real nerves send signals in quick bursts. This fibre is damaged and at 38&nbsp;°C, but a single signal still gets through. Choose how fast to send ten of them.</p>
+  <div class="sim">
+    <fieldset class="pick" id="hz">
+      <legend data-t="hz">Signals per second</legend>
+      <label><input type="radio" name="hz" value="10" checked><span>10</span></label>
+      <label><input type="radio" name="hz" value="50"><span>50</span></label>
+      <label><input type="radio" name="hz" value="100"><span>100</span></label>
+      <label><input type="radio" name="hz" value="200"><span>200</span></label>
+    </fieldset>
+    <div class="row-buttons"><button type="button" class="plain solid" id="send" data-t="send">Send ten signals</button></div>
+    <div class="ten"><span data-t="sent">Sent</span><div class="dots" id="out" aria-hidden="true"></div><span data-t="got">Arrived</span><div class="dots" id="in" aria-hidden="true"></div></div>
+    <p class="answer" id="say6"></p><p class="sr" id="live6" aria-live="polite"></p>
+    <p class="key" data-t="key5">The same nerve model worked out these burst results in advance. The playback is slowed down.</p>
+  </div>
+  <div class="hold">
+    <h3 data-t="bunH">Now warm ten fibres together</h3>
+    <p data-t="bun1">Each of these fibres has two damaged segments, with slightly different insulation left. Yellow shows how far each signal gets.</p>
+    <svg id="bundle" viewBox="0 0 640 330" aria-hidden="true"></svg>
+    <div class="therm"><output id="bunDeg" aria-live="off"></output><div class="row-buttons"><button type="button" class="plain" id="bunCool" data-t="bunCool">Cool by half a degree</button><button type="button" class="plain solid" id="bunWarm" data-t="bunWarm">Warm by half a degree</button></div></div>
+    <p class="answer" id="say7"></p><p class="sr" id="live7" aria-live="polite"></p>
+    <p class="key" data-t="bunKey">We chose how much insulation each fibre has. The values do not come from patients.</p>
+  </div>
+  <div class="after">
+    <div>
+      <h3 data-t="saw">What you saw</h3>
+      <p data-t="a5">Each signal leaves the fibre a little changed for a moment. Some sodium channels are still shut, and slow potassium gates are still partly open. If the next signal comes too soon, it may be lost.</p>
+      <p data-t="b5">So a damaged fibre can pass signals that are spaced out, and still drop some that come close together.</p>
+      <p data-t="c5">A nerve holds many fibres. Each has its own limit, so warming silences some and leaves others working.</p>
+    </div>
+    <div class="quiz"></div>
+  </div>
+</section>
+
+<section class="lesson" data-lesson="6">
+  <h2 data-t="h_6">What this model can and cannot tell you</h2>
+  <p class="do" data-t="do6">A model leaves things out on purpose. Here are six things you might want to know. For each one, decide whether this model can tell you.</p>
+  <div class="sim claims" id="claims"></div>
+  <div class="after">
+    <div>
+      <h3 data-t="outH">What it leaves out</h3>
+      <ul>
+        <li data-t="a6">It was built for motor nerves in the body. MS damages the brain, spinal cord and optic nerves, and their fibres differ.</li>
+        <li data-t="b6">Only a narrow range of damage flips between 36 and 40&nbsp;°C. So this alone does not explain how many people feel the heat, or how strongly.</li>
+        <li data-t="c6">It has no inflammation. It also leaves out ways that channels change after damage. And MS can destroy nerve fibres themselves. Cooling would not bring those back.</li>
+        <li data-t="d6">Scientists have proposed other causes too. One is that warming shifts the resting voltage of the fibre.</li>
+      </ul>
+      <p data-t="e6">If heat affects you, the MS Trust has <a href="https://mstrust.org.uk/node/870">a guide to heat sensitivity</a>. Contact your doctor or MS team if symptoms are new or much worse, last longer than usual, do not ease after cooling, or come with a fever or signs of infection.</p>
+    </div>
+    <div class="quiz"></div>
+  </div>
+</section>
+
+<section class="lesson" data-lesson="end">
+  <h2 id="endH" >What the course covered</h2>
+  <p class="do" id="endSay"></p>
+</section>
+<section class="doors" id="next" data-lesson="end">
+  <h2 data-t="nextH">Use what you know</h2>
+  <ol>
+    <li><a href="challenges.html"><strong data-t="navChal">Challenges</strong><span data-t="n1">Save a failing fibre with as few repairs as you can.</span></a></li>
+    <li><a href="lab.html"><strong data-t="navLab">Nerve lab</strong><span data-t="n2">Damage any segments you like and measure how much heat your fibre can take.</span></a></li>
+    <li><a href="evidence.html"><strong data-t="navEv">Evidence</strong><span data-t="n3">See what was tested, what was published before, and how sure we are.</span></a></li>
+  </ol>
+</section>
+<section class="lesson" data-lesson="end">
+  <h3 data-t="recapH">What the course covered</h3>
+  <ol class="recap" id="recap">
+    <li><p data-t="r1">A signal is an electrical change. Each gap makes it again.</p></li>
+    <li><p data-t="r2">Insulation holds the charge in, so the signal can hop from gap to gap.</p></li>
+    <li><p data-t="r3">Lost insulation makes the signal late, and then stops it.</p></li>
+    <li><p data-t="r4">Warmth shuts the sodium channels sooner. A fibre at the edge then fails, and works again when it cools.</p></li>
+    <li><p data-t="r5">Signals sent close together can be lost even when a single one gets through. Each fibre has its own limit.</p></li>
+    <li><p data-t="r6">This is a model of one fibre. It cannot tell you about one person.</p></li>
+  </ol>
+</section>
+
+<template id="firstBox"><div class="first"><p data-t="first">Try the experiment above first. What it means, and the questions, appear here.</p><button type="button" class="plain" data-t="showNow">Show them now</button></div></template>
+<section class="under">
+  <details id="words">
+    <summary data-t="words">Words used in this course</summary>
+    <dl>
+      <div><dt data-t="w1">Gap</dt><dd data-t="m1">A short bare stretch between two insulated segments. The signal is made again here. Its scientific name is a node of Ranvier.</dd></div>
+      <div><dt data-t="w2">Segment</dt><dd data-t="m2">A stretch of fibre between two gaps, wrapped in insulation.</dd></div>
+      <div><dt data-t="w3">Insulation, or myelin</dt><dd data-t="m3">The fatty wrapping around a nerve fibre. It keeps charge from leaking out.</dd></div>
+      <div><dt data-t="w4">Channel</dt><dd data-t="m4">A tiny pore in the wall of the fibre. It lets one kind of charged particle through, such as sodium.</dd></div>
+      <div><dt data-t="w5">Gate</dt><dd data-t="m5">The part of a channel that opens or shuts it. A sodium channel has one gate that opens it and one that shuts it.</dd></div>
+      <div><dt data-t="w6">Signal</dt><dd data-t="m6">A quick electrical change that travels along the fibre. Its scientific name is an action potential.</dd></div>
+      <div><dt data-t="w7">MS</dt><dd data-t="m7">Multiple sclerosis. The immune system damages the insulation of nerve fibres in the brain, spinal cord and optic nerves.</dd></div>
+      <div><dt data-t="w8">Uhthoff's phenomenon</dt><dd data-t="m8">When heat makes MS symptoms worse for a while. They ease as the body cools. It is named after the eye doctor Wilhelm Uhthoff, who in 1890 described sight blurring after exercise.</dd></div>
+    </dl>
+  </details>
+  <div id="wipeBox">
+    <button type="button" class="plain" id="wipe" data-t="wipe">Clear my progress</button>
+    <div id="sure" role="group" aria-labelledby="sureQ" hidden>
+      <p id="sureQ" tabindex="-1" data-t="sureQ">Clear your progress? Every lesson will be marked as not finished. This cannot be undone.</p>
+      <div class="row-buttons"><button type="button" class="plain solid" id="keep" data-t="keep">Keep it</button><button type="button" class="plain" id="yes" data-t="yes">Clear it</button></div>
+    </div>
+    <p id="wiped" tabindex="-1" hidden data-t="wiped">Your progress is cleared.</p>
+  </div>
+  <p class="key" data-t="kept">Your progress is kept on this device only.</p>
+</section>
+</main>
+<footer class="foot">
+  <p data-t="footNote">A model of one nerve fibre, not medical advice. If heat affects you, read <a href="https://mstrust.org.uk/node/870">the MS Trust guide</a> or ask your doctor or MS team.</p>
+  <ul>
+    <li><a href="evidence.html" data-t="navEv">Evidence</a></li>
+    <li><a href="classroom.html" data-t="navCls">Classroom</a></li>
+    <li><a href="report.pdf" download data-t="footReport">Research report (PDF)</a></li>
+    <li><a href="https://github.com/Ratnesh-101/half-a-degree" data-t="footCode">Code and data</a></li>
+  </ul>
+</footer>
+<script src="js/engine.js"></script>
+<script src="data/burst.js"></script>
+<script src="js/hi.js"></script>
+<script src="js/core.js"></script>
+<script src="js/learn.js"></script>
+</body>
+</html>

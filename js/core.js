@@ -149,31 +149,48 @@ window.App = (() => {
     all.forEach((f) => f.seen && f.draw(Math.min(clock, SHOW)));
     wakeNext();
   }
-  // sound: one note each time a gap on the damaged fibre fires
-  let audio = null, loud = false;
+  // sound: one note each time a gap on the damaged fibre fires. Where there is a sound button it starts on, but a
+  // browser only allows audio once the visitor has clicked, tapped or pressed a key, so nothing is made before that.
+  let audio = null, loud = false, cut = false;
+  const sounding = new Set();
+  const silence = () => { sounding.forEach((o) => o.stop()); sounding.clear(); };
   function note(hz, when = 0, len = .16) {
-    if (!loud || !audio) return;
+    if (!loud || !audio || cut || document.hidden) return;
     const o = audio.createOscillator(), v = audio.createGain(), t = audio.currentTime + when;
     o.type = 'triangle'; o.frequency.value = hz; o.connect(v).connect(audio.destination);
     v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.16, t + .008); v.gain.exponentialRampToValueAtTime(.0005, t + len);
-    o.start(t); o.stop(t + len + .02);
+    o.start(t); o.stop(t + len + .02); sounding.add(o); o.onended = () => sounding.delete(o);
   }
   const SCALE = [0, 2, 4, 7, 9], pitch = (k) => 220 * Math.pow(2, (SCALE[k % 5] + 12 * Math.floor(k / 5)) / 12);
   function chime(r, a, b) { for (let k = FIRST; k <= LAST; k++) if (r.fired[k] > a && r.fired[k] <= b) note(pitch(k - FIRST)); }
   // keep the address, so a skip never changes the open experiment, lesson or puzzle
   $('.skip').onclick = (e) => { e.preventDefault(); $('#main').focus(); };
   const soundButton = $('#sound');
-  if (soundButton) soundButton.onclick = () => {
-    loud = !loud;
-    if (loud && !audio) { const A = window.AudioContext || window.webkitAudioContext; if (A) audio = new A(); }
-    if (audio) loud ? audio.resume() : audio.suspend();
-    soundButton.classList.toggle('on', loud); soundButton.textContent = loud ? L.soundOn : L.soundOff;
-    if (loud && !playing) note(440);
-  };
+  const label = () => { soundButton.classList.toggle('on', loud); soundButton.textContent = loud ? L.soundOn : L.soundOff; };
+  function unlock() {
+    if (!loud || (navigator.userActivation && !navigator.userActivation.isActive)) return;
+    if (!audio) { const A = window.AudioContext || window.webkitAudioContext; if (A) audio = new A(); }
+    if (audio && audio.state !== 'running') audio.resume().catch(() => {});
+  }
+  function quiet() { silence(); if (audio) audio.suspend().catch(() => {}); }
+  if (soundButton) {
+    soundButton.onclick = () => {
+      loud = !loud; store.set('sound', loud);
+      if (loud) unlock(); else quiet();
+      label();
+      if (loud && !playing) note(440);
+    };
+    // any first gesture starts the audio, except one on the sound button: that press is turning it off
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach((type) => document.addEventListener(type, (e) => {
+      if (type === 'click') cut = false;
+      if (e.key !== 'Escape' && !(e.target.closest && e.target.closest('#sound'))) unlock();
+    }, true));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) quiet(); else if (audio) unlock(); });
+  }
   function wakeNext() { if (playing && all.some((f) => f.seen)) raf = requestAnimationFrame(tick); }
   const plays = $$('[data-play]');
   function setPlay(on) { playing = on; plays.forEach((b) => { b.textContent = on ? L.pause : L.play; }); if (on) wake(); else { cancelAnimationFrame(raf); raf = 0; } }
-  plays.forEach((b) => { b.onclick = () => setPlay(!playing); }); setPlay(playing);
+  plays.forEach((b) => { b.onclick = () => { setPlay(!playing); if (!playing) { cut = true; silence(); } }; }); setPlay(playing);
   still.addEventListener?.('change', () => { if (still.matches) setPlay(false); });
 
   function state(el, r) {
@@ -188,6 +205,15 @@ window.App = (() => {
     get(k, or) { try { const v = JSON.parse(localStorage.getItem('hd-' + k)); return v === null ? or : v; } catch { return or; } },
     set(k, v) { try { localStorage.setItem('hd-' + k, JSON.stringify(v)); } catch {} },
   };
+
+  // the saved sound choice wins; without one it is on, unless the visitor asks for reduced motion
+  if (soundButton) {
+    const choice = store.get('sound', null);
+    loud = typeof choice === 'boolean' ? choice : !still.matches; label();
+    // a page brought back by Back, or open in another tab, follows a choice made elsewhere
+    const follow = () => { const v = store.get('sound', null); if (typeof v !== 'boolean' || v === loud) return; loud = v; if (!loud) quiet(); label(); };
+    addEventListener('pageshow', (e) => { if (e.persisted) follow(); }); addEventListener('storage', follow);
+  }
 
   // language: [data-t] holds English in the page and Hindi in a dictionary; [data-ta] does the same for aria-label
   const words = {}, texts = [], arias = [], hooks = [];

@@ -65,7 +65,7 @@ with sync_playwright() as p:
                 small = pg.evaluate(SMALL); check(tag + f'{name}: controls at least 44 px high', not small, small)
                 ids = pg.evaluate("(()=>{const s=[...document.querySelectorAll('[id]')].map(e=>e.id);return s.filter((x,i)=>s.indexOf(x)!==i)})()"); check(tag + f'{name}: no repeated ids', not ids, ids)
                 if to == 'hi': left = pg.evaluate(ENGLISH); check(tag + f'{name}: nothing left in English', not left, left)
-        pg.goto(url + 'index.html'); pg.wait_for_timeout(500); pg.click('#sound'); check(f'{w}px sound turns on', 'on' in (pg.get_attribute('#sound', 'class') or '').split()); pg.click('#sound')
+        pg.goto(url + 'index.html'); pg.wait_for_timeout(500); check(f'{w}px sound is on to start', pg.inner_text('#sound') in ('Turn sound off', 'ध्वनि बंद करें'))
         pg.click('#lang'); pg.wait_for_timeout(300); check(f'{w}px back to English', pg.inner_text('h1') == 'Half a degree')
         for sheet in ('worksheet.html', 'worksheet-hi.html'):
             pg.goto(url + sheet); pg.wait_for_timeout(1500)
@@ -123,6 +123,49 @@ with sync_playwright() as p:
     A = "()=>{const c=document.querySelector('#cvB'),g=c.getContext('2d'),d=g.getImageData(Math.round(c.width*.85),0,1,Math.round(c.height*.6)).data;let y=0;for(let i=0;i<d.length;i+=4)if(d[i]>200&&d[i+2]<90)y++;return y}"
     a = pg.evaluate(A); pg.evaluate(SET, ['#temp', 37.5]); pg.wait_for_timeout(700); z = pg.evaluate(A)
     check(f'reduced motion still shows the difference ({a} against {z} px of signal past the damage)', a > 4 * max(z, 1)); c.close()
+    # sound: a stand-in AudioContext counts what is made and played, the same way in every browser
+    SPY = """(()=>{window.__made=0;window.__notes=0;window.__state='none';const P=()=>({value:0,setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}});
+      window.AudioContext=window.webkitAudioContext=class{constructor(){window.__made++;window.__state=this.state='suspended';this.currentTime=0;this.destination={}}
+      resume(){window.__state=this.state='running';return Promise.resolve()} suspend(){window.__state=this.state='suspended';return Promise.resolve()}
+      createOscillator(){window.__notes++;return{frequency:P(),connect:(n)=>n,start(){},stop(){}}} createGain(){return{gain:P(),connect:(n)=>n}}}})()"""
+    ON, OFF = 'Turn sound off', 'Turn sound on'
+    say = lambda q: (q.inner_text('#sound'), q.evaluate("document.querySelector('#sound').classList.contains('on')"))
+    made = lambda q: q.evaluate('[window.__made, window.__notes]')
+    def fresh(**k):
+        x = b.new_context(**k); x.add_init_script(SPY); q = x.new_page(); return x, q, watch(q)
+    c, pg, er = fresh()
+    for name in ('index', 'experiments'):
+        pg.goto(url + name + '.html'); pg.wait_for_timeout(1500)
+        check(f'sound: {name} starts on', say(pg) == (ON, True), say(pg)); check(f'sound: {name} makes no AudioContext before a gesture', made(pg) == [0, 0], made(pg))
+    lang(pg, 'hi'); check('sound: Hindi label says it is on', pg.inner_text('#sound') == 'ध्वनि बंद करें')
+    c.close(); c, pg, er = fresh()
+    pg.goto(url); pg.wait_for_timeout(1200); pg.click('#sound'); pg.wait_for_timeout(500)
+    check('sound: first press on the button turns it off and plays nothing', say(pg) == (OFF, False) and made(pg) == [0, 0], (say(pg), made(pg)))
+    pg.reload(); pg.wait_for_timeout(900); pg.click('h1'); check('sound: off survives a reload', say(pg) == (OFF, False) and made(pg) == [0, 0])
+    pg.goto(url + 'experiments.html'); pg.wait_for_timeout(900); pg.click('h1'); check('sound: off survives a page change', say(pg) == (OFF, False) and made(pg) == [0, 0])
+    lang(pg, 'hi'); check('sound: off survives the other language', pg.inner_text('#sound') == 'ध्वनि चालू करें' and made(pg) == [0, 0])
+    lang(pg, 'en'); pg.click('#sound'); check('sound: it can be turned on again', say(pg) == (ON, True) and pg.evaluate('window.__state') == 'running')
+    check('sound: no errors', not er, er); c.close()
+    c, pg, er = fresh()
+    pg.goto(url); pg.wait_for_timeout(1200); pg.keyboard.press('Tab'); pg.wait_for_timeout(200)
+    check('sound: a key press starts the audio', pg.evaluate('[window.__made, window.__state]') == [1, 'running'], pg.evaluate('[window.__made, window.__state]'))
+    pg.wait_for_timeout(5000); check('sound: notes play once allowed', made(pg)[1] > 0, made(pg))
+    pg.evaluate("Object.defineProperty(document,'hidden',{get:()=>true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))")
+    n = made(pg)[1]; pg.wait_for_timeout(5000); check('sound: stops when the tab is hidden', pg.evaluate('window.__state') == 'suspended' and made(pg)[1] == n)
+    pg.evaluate("delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))")
+    pg.click('[data-play]'); n = made(pg)[1]; pg.wait_for_timeout(5000); check('sound: stops on Pause', made(pg)[1] == n, (n, made(pg)[1])); c.close()
+    c, pg, er = fresh()
+    pg.goto(url + 'lab.html'); pg.wait_for_timeout(900); pg.click('h1'); pg.keyboard.press('Tab'); pg.wait_for_timeout(500)
+    check('sound: pages without the button stay silent', made(pg) == [0, 0], made(pg)); c.close()
+    c, pg, er = fresh(reduced_motion='reduce')
+    pg.goto(url); pg.wait_for_timeout(900); pg.click('h1'); check('sound: reduced motion starts off', say(pg) == (OFF, False) and made(pg) == [0, 0], say(pg))
+    pg.click('#sound'); pg.reload(); pg.wait_for_timeout(900); check('sound: a saved on wins over reduced motion', say(pg) == (ON, True), say(pg)); c.close()
+    c, pg, er = fresh()
+    c.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})"); pg.goto(url); pg.wait_for_timeout(900)
+    a = say(pg); pg.click('#sound'); check('sound: blocked storage starts on, toggles and logs nothing', a == (ON, True) and say(pg) == (OFF, False) and not er, (a, say(pg), er)); c.close()
+    c = b.new_context(); pg = c.new_page(); warn = []; pg.on('console', lambda m: warn.append(m.text) if m.type in ('error', 'warning') else None)
+    pg.goto(url); pg.wait_for_timeout(2500); before = list(warn); pg.click('h1'); pg.wait_for_timeout(1500)
+    check('sound: real audio gives no errors or warnings', not before and not warn, warn); c.close()
     c = b.new_context(java_script_enabled=False); pg = c.new_page(); pg.goto(url); check('message without JavaScript', pg.locator('noscript p').is_visible()); c.close()
     c = b.new_context(); c.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})"); pg = c.new_page(); er = watch(pg)
     for name in PAGES: pg.goto(url + name + '.html?lang=hi'); pg.wait_for_timeout(500)

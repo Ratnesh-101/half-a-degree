@@ -67,7 +67,7 @@ h2[tabindex]:focus-visible { outline: none; }
 html:lang(hi) .room h1 { font-size: clamp(min(2.6rem, 11vw), 5.4vw, 4.4rem); line-height: 1.25; }
 
 @media (max-width: 78em) { .menu a { padding: 0 .5rem; } }
-@media (max-width: 64em) {
+@media (max-width: 74em) {
   html { scroll-padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)); }
   body { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
   .bar { justify-content: space-between; padding-block: 0; }
@@ -100,7 +100,7 @@ html:lang(hi) .room h1 { font-size: clamp(min(2.6rem, 11vw), 5.4vw, 4.4rem); lin
   main canvas, main svg { forced-color-adjust: none; background: #f5f9fb; }
   .brand i { forced-color-adjust: none; }
 }
-@media (max-height: 30em) and (max-width: 64em) {
+@media (max-height: 30em) and (max-width: 74em) {
   html { scroll-padding-bottom: 4rem; } body { padding-bottom: 3.2rem; }
   .bar .brand, .menu a { min-height: 2.75rem; } .menu svg { display: none; }
   .stage { padding-top: .6rem !important; gap: .5rem; }

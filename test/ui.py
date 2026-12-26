@@ -166,6 +166,20 @@ with sync_playwright() as p:
     c = b.new_context(); pg = c.new_page(); warn = []; pg.on('console', lambda m: warn.append(m.text) if m.type in ('error', 'warning') else None)
     pg.goto(url); pg.wait_for_timeout(2500); before = list(warn); pg.click('h1'); pg.wait_for_timeout(1500)
     check('sound: real audio gives no errors or warnings', not before and not warn, warn); c.close()
+    # the header stays on one row: brand, buttons and, when it is at the top, the menu share a centre line
+    ROW = """(()=>{const els=[document.querySelector('.brand'),...document.querySelectorAll('.bar .tools button')],m=document.querySelector('.menu');
+      if(getComputedStyle(m).position!=='fixed')els.push(...m.querySelectorAll('a'));
+      const y=els.map((e)=>{const r=e.getBoundingClientRect();return r.top+r.height/2});return Math.round(Math.max(...y)-Math.min(...y))})()"""
+    c = b.new_context(); pg = c.new_page()
+    for name in ('index', 'experiments'):
+        pg.goto(url + name + '.html'); pg.wait_for_timeout(700)
+        for to in ('en', 'hi'):
+            lang(pg, to); bad_at = []
+            for w in (*range(900, 1401, 20), 1025, 1130, 1183, 1184, 1185):
+                pg.set_viewport_size({'width': w, 'height': 800}); pg.wait_for_timeout(60)
+                if pg.evaluate(ROW) > 4: bad_at.append(w)
+            check(f'header on one row, 900 to 1400 px, {name} {to}', not bad_at, sorted(bad_at))
+    c.close()
     c = b.new_context(java_script_enabled=False); pg = c.new_page(); pg.goto(url); check('message without JavaScript', pg.locator('noscript p').is_visible()); c.close()
     c = b.new_context(); c.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})"); pg = c.new_page(); er = watch(pg)
     for name in PAGES: pg.goto(url + name + '.html?lang=hi'); pg.wait_for_timeout(500)

@@ -12,7 +12,7 @@
     fibre: (a) => a.length ? `Damaged segments: ${a.join(', ')}` : 'All segments healthy',
   };
   const HI = {
-    deg: ' डिग्री सेल्सियस', pct: ' प्रतिशत', other: 'English', title: 'तंत्रिका लैब: आधा डिग्री',
+    deg: ' डिग्री सेल्सियस', pct: ' प्रतिशत', other: 'English', title: 'तंत्रिका लैब: आधी डिग्री',
     seg: (i, bad) => `खंड ${i}, ${bad ? 'क्षतिग्रस्त' : 'स्वस्थ'}`,
     ok: (T, ms) => `${T} °C पर संकेत पहुँच जाता है${ms >= .005 ? `, स्वस्थ तंतु से ${ms.toFixed(2)} मिलीसेकंड देर से` : ''}।`,
     lost: (T) => `${T} °C पर संकेत खो जाता है।`,

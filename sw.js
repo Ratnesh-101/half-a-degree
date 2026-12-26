@@ -25,5 +25,5 @@ addEventListener('fetch', (e) => {
     return r;
   });
   const stalled = new Promise((done) => setTimeout(done, STALL)).then(saved).then((r) => r || net);
-  e.respondWith(Promise.race([net, stalled]).catch(() => saved().then((r) => r || Response.error())));
+  e.respondWith(Promise.race([net, stalled]).catch(() => saved().then((r) => r || fetch(q))));
 });

@@ -225,7 +225,7 @@ window.App = (() => {
     if (dict.title) titleHi = dict.title;
   }
   const SHELL = {
-    skip: 'मुख्य सामग्री पर जाएँ', brand: 'आधा डिग्री', menu: 'मुख्य मेनू',
+    skip: 'मुख्य सामग्री पर जाएँ', brand: 'आधी डिग्री', menu: 'मुख्य मेनू',
     navHome: 'होम', navExp: 'प्रयोग', navLab: 'तंत्रिका लैब', navChal: 'चुनौतियाँ', navLearn: 'सीखें', navEv: 'प्रमाण', navCls: 'कक्षा',
     footNote: 'यह एक तंत्रिका तंतु का मॉडल है, चिकित्सा सलाह नहीं। अगर गर्मी का आप पर असर होता है, तो <a href="https://mstrust.org.uk/node/870">MS Trust की मार्गदर्शिका</a> (अंग्रेज़ी में) पढ़ें या अपने डॉक्टर या MS टीम से पूछें।',
     footReport: 'शोध रिपोर्ट (PDF, अंग्रेज़ी में)', footCode: 'कोड और डेटा',

@@ -125,5 +125,5 @@
     document.querySelectorAll('#holds em').forEach((m) => { if (m.textContent) m.textContent = m.dataset.ok ? App.L.okShort : App.L.lostShort; });
     if (base) setHold(); setSpare(); setBurst(); setPicture();
   });
-  App.start({ rev: 'उल्टी जाँच भी यही बताती है: केवल बंद करने वाले द्वार को गर्म करने पर मॉडल के सभी 30 रूपों में संकेत खो गया। <a href="evidence.html#gates">नतीजे देखिए</a>।', title: 'प्रयोग: आधा डिग्री', h1: 'प्रयोग', tabs: 'प्रयोग चुनिए', t1: 'कारण खोजिए', t2: 'लगातार संकेत भेजिए', t3: 'तस्वीर भेजिए', t4: 'इंसुलेशन बदलिए' });
+  App.start({ rev: 'उल्टी जाँच भी यही बताती है: केवल बंद करने वाले द्वार को गर्म करने पर मॉडल के सभी 30 रूपों में संकेत खो गया। <a href="evidence.html#gates">नतीजे देखिए</a>।', title: 'प्रयोग: आधी डिग्री', h1: 'प्रयोग', tabs: 'प्रयोग चुनिए', t1: 'कारण खोजिए', t2: 'लगातार संकेत भेजिए', t3: 'तस्वीर भेजिए', t4: 'इंसुलेशन बदलिए' });
 })();

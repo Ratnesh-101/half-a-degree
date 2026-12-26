@@ -61,6 +61,6 @@ In the CSV, 99 means the fibre still conducts at 46 C and -1 means it already fa
 
 **Limits.** A peripheral motor nerve model standing in for central nervous system fibres. No inflammation or channel changes. It explains one mechanism and is not medical advice.
 
-**AI disclosure.** AI tools (Claude) helped with the idea, code, analysis, tests, text and Hindi translation. `test/ink.js` was written by Adaption (model glm-5.2) and reviewed by a Gemini model through Antigravity (agy); this README edit was drafted with Antigravity, which also checked the video script and screenshots. ASI:One reviewed numbers, accessibility and the Devpost draft.
+**AI disclosure.** AI tools (Claude) helped with the idea, code, analysis, tests, text and Hindi translation. `test/ink.js` was written by Adaption (model glm-5.2) and reviewed by a Gemini model through Antigravity (agy); this README edit was drafted with Antigravity, which also checked the video script and screenshots. ASI:One reviewed numbers, accessibility and the Devpost draft, and proofread the Hindi.
 
 Font: Atkinson Hyperlegible Next (SIL Open Font License, `fonts/OFL.txt`).

@@ -1,0 +1,38 @@
+test,diameter_um,damaged_segments,setting,value
+fails_at,10,1,none,37.29
+fails_at,10,1,open,37.19
+fails_at,10,1,potassium,37.3
+fails_at,10,1,shut,99
+fails_at,10,2,none,37.29
+fails_at,10,2,open,37.18
+fails_at,10,2,potassium,37.3
+fails_at,10,2,shut,99
+fails_at,10,3,none,37.29
+fails_at,10,3,open,37.17
+fails_at,10,3,potassium,37.3
+fails_at,10,3,shut,99
+fails_at,5.7,1,none,37.29
+fails_at,5.7,1,open,37.21
+fails_at,5.7,1,potassium,37.3
+fails_at,5.7,1,shut,99
+fails_at,5.7,2,none,37.29
+fails_at,5.7,2,open,37.18
+fails_at,5.7,2,potassium,37.3
+fails_at,5.7,2,shut,99
+fails_at,5.7,3,none,37.29
+fails_at,5.7,3,open,37.18
+fails_at,5.7,3,potassium,37.3
+fails_at,5.7,3,shut,99
+spacing,10,2,0 healthy between,37.5
+spacing,10,2,1 healthy between,43.25
+spacing,10,2,2 healthy between,46.06
+spacing,10,2,3 healthy between,47.09
+spacing,10,1,one segment alone,48.17
+charge_pct,10,0,healthy 37,100.0
+charge_pct,10,2,damaged 37,100.0
+charge_pct,10,0,healthy 37.5,96.8
+charge_pct,10,2,damaged 37.5,92.5
+charge_pct,10,0,healthy 38,93.7
+charge_pct,10,2,damaged 38,88.2
+insulation_pct_failing_at,10,2,36,1.82
+insulation_pct_failing_at,10,2,40,2.25

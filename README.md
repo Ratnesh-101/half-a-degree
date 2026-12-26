@@ -34,7 +34,7 @@ Built for NeuroQuest 2026. Plain HTML, CSS and JavaScript. No build step, no log
 | `data/burst-variants.csv` | The same test in 30 versions. In assumption set 4 (extra sodium) one stimulus can set off several signals, so it is not counted |
 | `data/burst-reset.csv` | Page fibre with the shutting (h) or slow potassium (k) gate reset before each signal. `arrived` above 10 means the fibre added signals; `mask` has one bit for each of the ten signals the test sends |
 | `data/burst-recovery.csv` | Shutting gate reset in 24 versions |
-| `data/burst-reset-healthy.csv` | The same resets in the healthy fibre. With the potassium gate reset it fires by itself at 100 a second or more, so the page does not count arrivals there |
+| `data/burst-reset-healthy.csv` | The same resets in the healthy fibre. With the potassium gate reset it fires by itself at 100 a second or more, so the page does not count arrivals there. At 50 a second it also does so below 36.3 C |
 | `reference/gate-only.c`, `data/gate-only.csv` | The reverse test: warm one kind of gate and hold the other two |
 | `data/gate-variants.csv` | Gate experiment in 30 versions, and the resting-voltage test |
 | `data/gate-q10.csv` | Gate experiment in the 10 um, two-segment fibre over a 3 x 3 grid of sodium temperature factors (one of the nine is the main model), 37 to 44 C |
@@ -42,6 +42,8 @@ Built for NeuroQuest 2026. Plain HTML, CSS and JavaScript. No build step, no log
 | `js/hi.js` | Hindi text |
 | `js/picture.js` | 784 fibres for the picture section. Insulation is lognormal (spread 0.1) around 3%, 2.3% or 2%, our own choice; failure temperatures come from `data/curves.js` |
 | `reference/spacing.c`, `data/spacing.csv` | Two damaged segments side by side or apart, ten versions. 99 means it still conducts at 46 C |
+| `reference/cooling.c`, `data/cooling.csv` | Fibres that already fail at 37 C (insulation set so they fail at 36.7 C), cooled to 33 C with one kind of gate kept at its 37 C speed, in 30 versions |
+| `reference/limits.js`, `data/limits.csv` | Failure temperatures with one gate held, two damaged segments with 0 to 3 healthy ones between, sodium charge, and the insulation that fails at 36 and 40 C |
 | `worksheet.html` | Printable classroom worksheet with answers |
 | `worksheet-hi.html` | Hindi printable classroom worksheet with answers |
 | `report.pdf` | Four-page research report, built from the data by `reference/build-report.py` |

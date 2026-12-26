@@ -81,4 +81,28 @@ check('the segments option matches the page fibre', ['peak', 'fired'].every((k) 
 const exact = (pct) => { let a = 30, b = 46; while (b - a > .02) { const c = (a + b) / 2; if (run({ T: c, f: pct / 100, n: 2, tstop: 4 }).ok) a = c; else b = c; } return a; };
 const fromCurve = (pct) => { const c = window.CURVES, k = Math.log(pct / c.min) / Math.log(c.max / c.min) * (c.points - 1), j = Math.floor(k), a = c.fibre10[2].base; return 37 + a[j] + (a[j + 1] - a[j]) * (k - j); };
 check('curve lookup is within 0.2 C of the live engine', [1.85, 1.95, 2.05, 2.2, 2.35, 2.5].every((p) => Math.abs(exact(p) - fromCurve(p)) < .2));
+{
+  // cooling test (reference/cooling.c): each bit is one degree, 37 down to 33 C; the fibre fails at 37 C to begin with
+  const cool = read('cooling.csv'), held = (h) => cool.filter((x) => x[3] === h);
+  const all = (rows, n, key) => rows.length === n && new Set(rows.map(key)).size === n, version = (x) => x.slice(0, 3).join();
+  check('cooling 37 to 36 C restores the signal in 30 of 30 versions with nothing, sodium opening or potassium held',
+    ['none', 'open', 'potassium'].every((h) => all(held(h), 30, version) && held(h).every((x) => x[4][0] === '0' && x[4][1] === '1')));
+  check('with the shutting gate held, 0 of 30 versions come back, down to 33 C', all(held('shut'), 30, version) && held('shut').every((x) => x[4] === '00000'));
+  // failure limits and spacing (reference/limits.js), each also run again on the live engine; 99 means it conducts at 50 C
+  const limRows = read('limits.csv'), pick = (t) => limRows.filter((x) => x[0] === t);
+  const edge = (T, o) => { let a = .001, b = .3; for (let k = 0; k < 16; k++) { const c = Math.sqrt(a * b); if (run({ T, ...o(c) }).ok) b = c; else a = c; } return b; };
+  const failsAt = (v, o) => v === 99 ? run({ T: 50, ...o }).ok : run({ T: v - .03, ...o }).ok && !run({ T: v + .03, ...o }).ok;
+  const HOLD = { none: null, open: 'm', potassium: 'k', shut: 'h' };
+  check('failure limits: about 37.3 C with nothing, opening or potassium held, none up to 50 C with shutting held (6 fibres)',
+    all(pick('fails_at'), 24, (x) => x[1] + x[2] + x[3]) && pick('fails_at').every((x) => x[3] in HOLD) && pick('fails_at').every((x) => x[3] === 'shut' ? +x[4] === 99 : +x[4] > 37.1 && +x[4] < 37.4));
+  const made = {};
+  check('failure limits in limits.csv agree with the live engine', pick('fails_at').every(([, diam, n, name, v]) => {
+    const key = diam + '/' + n, f = made[key] || (made[key] = edge(37.3, (c) => ({ f: c, n: +n, diam: +diam })));
+    return failsAt(+v, { f, n: +n, diam: +diam, hold: HOLD[name] });
+  }));
+  const apart = (gap) => (c) => ({ segments: gap === null ? { 14: c } : { 14: c, [15 + gap]: c } }), side = edge(37.5, apart(0));
+  const sp = pick('spacing').map((x) => +x[4]);
+  check('spacing values: 37.5 side by side, 43.25, 46.06 and 47.09 with 1 to 3 healthy between, 48.17 for one segment', sp.join() === '37.5,43.25,46.06,47.09,48.17');
+  check('spacing values agree with the live engine', [0, 1, 2, 3, null].every((gap, i) => failsAt(sp[i], apart(gap)(side))));
+}
 process.exit(bad ? 1 : 0);
